@@ -1,0 +1,16 @@
+node_modules/
+.next/
+.vercel/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+
+# ملفات سرية أو شخصية لا تُحفظ على جيت ولا تُرفع
+*.pem
+*.key
+id_*
+/private/
+*.doc
+*.docx
+*.pdf
+*.xlsx

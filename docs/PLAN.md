@@ -1,0 +1,88 @@
+# Build Plan — Version 1
+
+Based on [PRD.md](PRD.md)
+
+The database comes first, because the owner wants to learn it step by step. The app is built on top of it.
+Each part must work and be committed before the next one starts.
+
+## 1. How the pieces fit
+| Part | Tool | What it does |
+|---|---|---|
+| Pages | Next.js (App Router, TypeScript) | Shows the app |
+| Runtime | Node.js | Runs Next.js on this computer, port 3001 |
+| Style | Plain CSS with design tokens | Same colours and font as Sport to me |
+| Database | Supabase (its own new project, free plan) | Keeps all data |
+| Accounts | Supabase Auth, `@supabase/ssr` | Email and password, safe cookies |
+
+```
+src/app/[lang]/       pages
+src/components/       shared parts
+src/lib/              database, text, exercises, calendar
+supabase/migrations/  SQL for tables
+DATABASE.md           the tables in simple words
+```
+
+### Rules for the whole build
+- All text exists in Arabic and English.
+- Only grey, white, black and red, through tokens in `globals.css`. Logical CSS only.
+- Weight is in kg, in a number column. Dates are in date columns.
+- Every table has row level security (RLS) from the moment it is created.
+- Database calls run on the server only. Keys stay in `.env.local`.
+- Real visit times are saved with their time zone and shown in the device's local time.
+
+## 2. Milestones
+
+### Phase A — Learn the database
+- [ ] **M1. Core: main table**
+  - Create the Supabase project and the `workouts` table, locked with RLS.
+  - Add 3 real rows. Answer two questions: "Which exercise has the heaviest weight?" and "How many kg did I lift in each exercise (sets × reps × weight)?"
+  - Write `DATABASE.md`.
+  - **Try it:** open Table Editor. See 3 rows and compare the answers.
+  - **Commits:** `Create workouts table`, `Add three workouts`, `Answer two questions`
+- [ ] **M2. Level 2: records and feeling**
+  - Create `personal_records` and explain how it connects.
+  - Change one row only. Add `feeling` and fill it in every row.
+  - **Try it:** Table Editor shows one changed row, and no empty feeling.
+  - **Commits:** one for each step
+- [ ] **M3. Level 3: link, refill and security**
+  - Add `record_id` to `workouts`, then ask a question that needs both tables.
+  - Show the owner the SQL that empties `workouts`. Run it only after the owner says yes. Add 10 real rows.
+  - Run the Supabase security advice and write each warning in simple words.
+  - Add the empty `photo_path` column.
+  - **Try it:** 10 rows, each linked to its record.
+  - **Commits:** one for each step
+
+### Phase B — Build the app
+- [ ] **M4. Setup, language and accounts**
+  - Tables change: each row gets an owner (`user_id`) and RLS rules.
+  - **Try it:** choose a language, sign up, confirm the email, sign in. Signed-out visitors are sent to sign in.
+  - **Commit:** `Add language choice and email accounts`
+- [ ] **M5. Exercises and records**
+  - Records update by themselves in the database. The 10 rows are given to the owner's account.
+  - **Try it:** add, edit and delete an exercise and watch its record. A second user cannot read the rows.
+  - **Commit:** `Add exercise diary and records`
+- [ ] **M6. Schedule**
+  - Tables: `weekly_plan`, `visits`
+  - **Try it:** set a plan, press leave and return, forget one return and fix it, open the calendar file.
+  - **Commit:** `Add weekly plan and visits`
+- [ ] **M7. Final check**
+  - Both languages, phone size, security advice again, data still there after a new session.
+  - **Commit:** `Finish version 1`
+
+## 3. Tables
+All tables have `id` and `created_at`. From M4, all have `user_id`.
+
+| Table | What it stores |
+|---|---|
+| `workouts` | One exercise entry: sets, reps, weight, date |
+| `personal_records` | The best entry for each exercise |
+| `weekly_plan` | Leaving and return time for each gym day |
+| `visits` | Real leaving and return times |
+
+## 4. Decisions needed before certain steps
+| Before | Decision |
+|---|---|
+| End of M1, and every push | Push to GitHub? Private or public? |
+| M3 refill | The owner reads the delete SQL and says yes |
+| M4 | The owner allows this project to use its own Supabase key |
+| Other people sign up | Email service, privacy notice, account deletion, publishing |

@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { localDay, shortDay, weekdayName } from "@/lib/dates";
 import { dayKind, exerciseName, muscleOf, muscles } from "@/lib/exercises";
 import { text, type Lang } from "@/lib/text";
@@ -8,12 +8,13 @@ import type { Done, PlanDay, ProgramItem, Visit } from "@/lib/types";
 import { useNow } from "./clock";
 import { GymNow } from "./GymNow";
 import { BarArt, Disc } from "./Plates";
+import { StarterButton } from "./StarterButton";
 
-type Props = { lang: Lang; plan: PlanDay[]; visits: Visit[]; program: ProgramItem[]; done: Done[] };
+type Props = { lang: Lang; plan: PlanDay[]; visits: Visit[]; program: ProgramItem[]; done: Done[]; children?: ReactNode };
 const sum = (list: { sets: number }[]) => list.reduce((n, x) => n + x.sets, 0);
 
 /** الصفحة الرئيسية: الحالة الآن، وأيام الأسبوع، وتمارين اليوم المختار */
-export function Today({ lang, plan, visits, program, done }: Props) {
+export function Today({ lang, plan, visits, program, done, children }: Props) {
   const t = text[lang], now = useNow();
   const [chosen, choose] = useState<number | null>(null);
   if (now === null) return <section className="now" aria-busy="true" />;
@@ -55,7 +56,7 @@ export function Today({ lang, plan, visits, program, done }: Props) {
             <h2>{weekdayName(day, lang)}: {t[dayKind(list)]}</h2>
             {list.length > 0 && <p className="quiet">{t.countEx} {list.length} · {t.sets} {sum(list)}</p>}
           </div>
-          {!list.length && <p className="empty">{t.restHelp}</p>}
+          {!program.length ? <StarterButton lang={lang} /> : !list.length && <p className="empty">{t.restHelp}</p>}
           <ul>
             {list.map((p) => {
               // يُحسب أيضًا إن قدّم العضو تمرين يوم آخر وأدّاه اليوم
@@ -77,6 +78,7 @@ export function Today({ lang, plan, visits, program, done }: Props) {
           </ul>
         </section>
 
+        <div className="home">
         {program.length > 0 && (
           <section className="panel">
             <h2>{t.muscleWeek}</h2>
@@ -94,6 +96,8 @@ export function Today({ lang, plan, visits, program, done }: Props) {
             </ul>
           </section>
         )}
+        {children}
+        </div>
       </div>
     </div>
   );

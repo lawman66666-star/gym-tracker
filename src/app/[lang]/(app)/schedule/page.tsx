@@ -4,6 +4,7 @@ import { DeleteButton } from "@/components/DeleteButton";
 import { PlanForm } from "@/components/PlanForm";
 import { Disc } from "@/components/Plates";
 import { ProgramForm } from "@/components/ProgramForm";
+import { StarterButton } from "@/components/StarterButton";
 import { weekdayName } from "@/lib/dates";
 import { db, requireUser, rows } from "@/lib/db";
 import { dayKind, exerciseName, isReady } from "@/lib/exercises";
@@ -34,7 +35,7 @@ export default async function Page(p: PageProps) {
       <h1>{t.schedule}</h1>
       <section className="block">
         <h2>{t.program}</h2>
-        {!days.length && <p className="empty">{t.noProgram}</p>}
+        {!days.length && <div className="panel"><StarterButton lang={lang} /></div>}
         <div className="program">
           {days.map(({ d, list }) => (
             <section key={d} className={`panel ${dayKind(list)}`}>

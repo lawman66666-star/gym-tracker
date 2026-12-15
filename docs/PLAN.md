@@ -57,7 +57,7 @@ DATABASE.md           the tables in simple words
   - Tables change: each row gets an owner (`user_id`) and RLS rules.
   - **Try it:** choose a language, sign up, confirm the email, sign in. Signed-out visitors are sent to sign in.
   - **Commit:** `Add language choice and email accounts`
-  - **Still open:** the owner asked for a demo sign-in for now (any email, this computer only). The real account screens are built, but a first real sign-in has not been tried.
+  - **Still open:** the owner signs in on the live site.
 - [x] **M5. Exercises and records**
   - Records update by themselves in the database. The 10 rows go to the owner's account when real accounts return.
   - **Try it:** add, edit and delete an exercise and watch its record. A second user cannot read the rows.
@@ -73,6 +73,11 @@ DATABASE.md           the tables in simple words
   - Table: `program`. The owner asked for a researched 4-day program, a more professional look, and more colours.
   - **Try it:** choose a day on the home page, log an exercise from it, then add and delete one in Schedule.
   - **Commit:** `Add training program and redesign the app`
+- [ ] **M9. Online**
+  - Real accounts again, account deletion, privacy page, ready program for new members, weekly AI summary (table: `summaries`).
+  - Public GitHub repo, Vercel hosting. Anyone may sign up, so Supabase needs an outside email sender.
+  - **Try it:** sign in on the live site from a phone, sign up with a second email, write a summary.
+  - **Commit:** `Bring back real accounts and prepare for going online`
 
 ## 3. Tables
 All tables have `id` and `created_at`. From M4, all have `user_id`.
@@ -83,6 +88,7 @@ All tables have `id` and `created_at`. From M4, all have `user_id`.
 | `personal_records` | The best entry for each exercise |
 | `weekly_plan` | Leaving and return time for each gym day |
 | `visits` | Real leaving and return times |
+| `summaries` | Weekly AI summaries, three tries a day at most |
 | `program` | The exercises planned for each weekday, with sets and reps |
 
 ## 4. Decisions needed before certain steps
@@ -91,5 +97,4 @@ All tables have `id` and `created_at`. From M4, all have `user_id`.
 | Any push | The owner chose to stay local for now. Push only if they ask |
 | M3 refill | The owner reads the delete SQL and says yes |
 | M4 | The owner allows this project to use its own Supabase key |
-| Real accounts return | Remove `DEMO_KEY`, give the unowned rows to the owner, delete the row in `private.demo_access` |
 | Other people sign up | Email service, privacy notice, account deletion, publishing |

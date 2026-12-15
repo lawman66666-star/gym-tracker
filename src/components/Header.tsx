@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { logout } from "@/lib/auth-actions";
-import { demoKey } from "@/lib/settings";
 import { text, type Lang } from "@/lib/text";
 import { LangSwitch } from "./LangSwitch";
 import { Logo } from "./Logo";
@@ -14,7 +13,7 @@ export function Header({ lang }: { lang: Lang }) {
         <Link href={`/${lang}`} className="logo"><Logo />{t.brand}</Link>
         <Nav lang={lang} />
         <div className="tools">
-          {demoKey() ? <span className="tag">{t.demo}</span> : <Link className="tool wide-only" href={`/${lang}/new-password`}>{t.changePassword}</Link>}
+          <Link className="tool" href={`/${lang}/account`}>{t.account}</Link>
           <LangSwitch lang={lang} />
           <form action={logout}><input type="hidden" name="lang" value={lang} /><button className="tool">{t.signOut}</button></form>
         </div>

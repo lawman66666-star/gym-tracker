@@ -1,8 +1,6 @@
 "use server";
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { db } from "./db";
-import { demoCookie, demoKey } from "./settings";
 import { formLang, type Text } from "./text";
 
 export type FormState = { error?: keyof Text; ok?: keyof Text; email?: string };
@@ -25,15 +23,6 @@ export async function login(_: FormState, f: FormData): Promise<FormState> {
   if (!emailOk(email)) return { error: "eEmail", email };
   const { error } = await (await db()).auth.signInWithPassword({ email, password: str(f, "password") });
   if (error) return { error: explain(error), email };
-  redirect(`/${formLang(f)}`);
-}
-
-/** الدخول التجريبي: أي بريد صحيح الشكل يكفي، ولا نحفظه */
-export async function demoLogin(_: FormState, f: FormData): Promise<FormState> {
-  const email = str(f, "email").trim();
-  if (!demoKey()) return { error: "eServer", email };
-  if (!emailOk(email)) return { error: "eEmail", email };
-  (await cookies()).set(demoCookie, "1", { httpOnly: true, sameSite: "lax", path: "/", maxAge: 2592000 });
   redirect(`/${formLang(f)}`);
 }
 
@@ -62,8 +51,17 @@ export async function savePassword(_: FormState, f: FormData): Promise<FormState
   return error ? { error: explain(error) } : { ok: "passwordSaved" };
 }
 
+/** يحذف حساب العضو الحالي وكل صفوفه */
+export async function deleteAccount(_: FormState, f: FormData): Promise<FormState> {
+  if (!f.has("sure")) return { error: "eServer" };
+  const supabase = await db();
+  const { error } = await supabase.rpc("delete_my_account");
+  if (error) return { error: "eServer" };
+  await supabase.auth.signOut({ scope: "local" });
+  redirect(`/${formLang(f)}/login?deleted=1`);
+}
+
 export async function logout(f: FormData) {
-  if (demoKey()) (await cookies()).delete(demoCookie);
-  else await (await db()).auth.signOut({ scope: "local" });
+  await (await db()).auth.signOut({ scope: "local" });
   redirect(`/${formLang(f)}/login`);
 }

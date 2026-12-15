@@ -1,0 +1,28 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { DeleteAccount } from "@/components/DeleteAccount";
+import { db, requireUser } from "@/lib/db";
+import { pageText, type PageProps } from "@/lib/page";
+
+export const generateMetadata = async (p: PageProps): Promise<Metadata> => ({ title: (await pageText(p)).t.account });
+
+export default async function Page(p: PageProps) {
+  const { lang, t } = await pageText(p);
+  await requireUser(lang);
+  const email = (await (await db()).auth.getClaims()).data?.claims.email;
+  return (
+    <div className="narrow account">
+      <h1>{t.account}</h1>
+      <section className="panel stack">
+        <p>{t.email}<br /><strong dir="ltr">{email}</strong></p>
+        <Link className="btn btn-dark" href={`/${lang}/new-password`}>{t.changePassword}</Link>
+        <Link className="link" href={`/${lang}/privacy`}>{t.privacy}</Link>
+      </section>
+      <section className="panel stack">
+        <h2>{t.deleteAccount}</h2>
+        <p>{t.deleteHelp}</p>
+        <DeleteAccount lang={lang} />
+      </section>
+    </div>
+  );
+}

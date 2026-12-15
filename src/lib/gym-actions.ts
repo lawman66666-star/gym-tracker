@@ -3,8 +3,10 @@ import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import { db, requireUser } from "./db";
 import { cleanExercise } from "./exercises";
+import { starter } from "./starter";
+import { aiReady, writeSummary } from "./summary";
 import { formLang, type Text } from "./text";
-import type { PlanDay } from "./types";
+import { programColumns, type PlanDay, type ProgramItem } from "./types";
 
 export type GymState = { error?: keyof Text; ok?: keyof Text; at?: number };
 const str = (f: FormData, name: string) => String(f.get(name) ?? "").trim();
@@ -66,6 +68,42 @@ export async function saveProgramItem(_: GymState, f: FormData): Promise<GymStat
   const { error } = await (await db()).from("program")
     .upsert({ weekday: +weekday, exercise, sets: +sets, reps_min: +min, reps_max: +max }, { onConflict: "user_id,weekday,exercise" });
   return error ? fail("eServer") : done("programSaved");
+}
+
+/** يضيف البرنامج الجاهز دون تغيير ما هو موجود */
+export async function addStarter(_: GymState, f: FormData): Promise<GymState> {
+  await requireUser(formLang(f));
+  const { error } = await (await db()).from("program").upsert(starter, { onConflict: "user_id,weekday,exercise", ignoreDuplicates: true });
+  return error ? fail("eServer") : done("starterSaved");
+}
+
+/** يطلب ملخص الأسبوع ويحفظه. القاعدة نفسها تمنع أكثر من 3 محاولات في اليوم */
+export async function makeSummary(_: GymState, f: FormData): Promise<GymState> {
+  const lang = formLang(f);
+  await requireUser(lang);
+  if (!aiReady()) return fail("eSummary");
+  const supabase = await db();
+  const since = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10), today = new Date().toISOString().slice(0, 10);
+  const [workouts, program, tries] = await Promise.all([
+    supabase.from("workouts").select("exercise,sets,reps,weight_kg,trained_on,all_reps_done,feeling").gte("trained_on", since).order("trained_on").limit(200),
+    supabase.from("program").select(programColumns).order("id").limit(100),
+    supabase.from("summaries").select("id").eq("made_on", today),
+  ]);
+  if (workouts.error || program.error || tries.error) return fail("eServer");
+  if (!workouts.data.length) return fail("eNoData");
+  if (tries.data.length >= 3) return fail("eSummaryMany");
+  // نحجز المحاولة قبل الطلب، فلا يتجاوز أحد الحد بالضغط المتكرر
+  const claim = await supabase.from("summaries").insert({ attempt: tries.data.length + 1, lang }).select("id").single();
+  if (claim.error) return fail(["23505", "23514"].includes(claim.error.code) ? "eSummaryMany" : "eServer");
+  try {
+    const body = await writeSummary(lang, workouts.data, (program.data as ProgramItem[]).map(({ exercise, weekday, sets }) => ({ exercise, weekday, sets })));
+    const { error } = await supabase.from("summaries").update({ body }).eq("id", claim.data.id);
+    if (error) return fail("eServer");
+  } catch (e) {
+    console.error(e instanceof Error ? e.message : "OpenRouter failed");
+    return fail("eSummary");
+  }
+  return done("summarySaved");
 }
 
 /** يحفظ أيام الخطة المختارة، ويحذف غير المختارة */

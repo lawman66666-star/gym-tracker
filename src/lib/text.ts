@@ -14,9 +14,6 @@ const ar = {
   email: "البريد الإلكتروني", password: "كلمة المرور", passwordHelp: "8 أحرف أو أكثر",
   noAccount: "ليس لديك حساب؟", haveAccount: "لديك حساب؟", wait: "لحظة…",
 
-  enter: "دخول", demo: "دخول تجريبي",
-  demoHelp: "دخول تجريبي: اكتب أي بريد لتدخل مباشرة. لا نحفظ البريد ولا نرسل إليه شيئًا، وكل من يدخل من هذا الجهاز يرى البيانات نفسها.",
-
   // التمارين
   workouts: "التمارين", addWorkout: "سجّل تمرينًا", editWorkout: "عدّل التمرين",
   exercise: "التمرين", pick: "اختر", other: "تمرين آخر…", otherName: "اسم التمرين",
@@ -43,7 +40,7 @@ const ar = {
   backOther: "عدت في وقت آخر", backWhen: "متى عدت؟", thisWeek: "زيارات هذا الأسبوع", of: "من", latest: "آخر التمارين",
 
   // البرنامج
-  program: "برنامج التمارين", noProgram: "لا توجد تمارين في برنامجك بعد. أضف أول تمرين من الأسفل.",
+  program: "برنامج التمارين",
   upper: "تمرين علوي", lower: "تمرين سفلي", full: "تمرين كامل الجسم", rest: "يوم راحة",
   chest: "الصدر", back: "الظهر", shoulders: "الأكتاف", arms: "الذراعان", legs: "الأرجل", core: "البطن", otherMuscle: "تمرين خاص",
   upperShort: "علوي", lowerShort: "سفلي", fullShort: "كامل", restShort: "راحة",
@@ -53,6 +50,15 @@ const ar = {
   addToProgram: "أضف تمرينًا إلى البرنامج", addHelp: "إذا أضفت تمرينًا موجودًا في اليوم نفسه، تتغير مجموعاته وتكراراته.",
   repsMin: "أقل تكرار", repsMax: "أعلى تكرار", add: "إضافة", gymTimes: "أوقات النادي", programSaved: "حُفظ التمرين في البرنامج.",
 
+  starter: "استخدم البرنامج الجاهز", starterHelp: "ليس لديك برنامج بعد. ابدأ ببرنامج جاهز من 4 أيام، علوي وسفلي، ثم عدّله من صفحة الجدول. يناسب من تدرّب نحو 6 أشهر أو أكثر.", starterSaved: "أُضيف البرنامج.",
+  summary: "ملخص أسبوعك", summaryMake: "اكتب ملخص أسبوعي", summaryAgain: "اكتب ملخصًا جديدًا", writing: "يكتب الملخص…",
+  summaryHelp: "يكتبه الذكاء الاصطناعي وقد يخطئ. عند الضغط تُرسل تمارينك وبرنامجك إلى خدمة OpenRouter دون بريدك. 3 محاولات في اليوم.", summarySaved: "كُتب الملخص.",
+
+  // الحساب
+  account: "حسابي", privacy: "الخصوصية", agree: "بإنشاء الحساب توافق على ما في صفحة", accountDeleted: "حُذف حسابك وكل بياناته.",
+  deleteAccount: "حذف حسابي", deleteHelp: "يُحذف حسابك وكل تمارينك وأرقامك وبرنامجك وزياراتك. لا يمكن التراجع عن ذلك.",
+  deleteSure: "أفهم أن بياناتي ستُحذف نهائيًا", deleteAsk: "هل تريد حذف حسابك وكل بياناته نهائيًا؟",
+
   // رسائل النجاح
   saved: "حُفظ التمرين.", planSaved: "حُفظت الخطة.", visitSaved: "سُجّل الوقت.",
   checkEmail: "أرسلنا رابط تأكيد إلى بريدك. اضغط عليه مرة واحدة، ثم ارجع إلى هنا وسجّل الدخول. إن فتحته من هاتفك فقد تظهر صفحة لا تعمل، لكن بريدك يتأكد.",
@@ -60,6 +66,7 @@ const ar = {
   passwordSaved: "حُفظت كلمة المرور الجديدة.",
 
   // رسائل الخطأ
+  eSummary: "تعذّرت كتابة الملخص الآن. حاول مرة أخرى بعد قليل.", eSummaryMany: "استخدمت محاولاتك الثلاث اليوم. عد غدًا.", eNoData: "سجّل تمرينًا واحدًا على الأقل خلال آخر 14 يومًا أولًا.",
   eRange: "التكرارات: رقمان من 1 إلى 100، والأول ليس أكبر من الثاني.", eWeekday: "اختر يومًا من الأسبوع.",
   eEmail: "اكتب بريدًا صحيحًا، مثل name@example.com.",
   ePassword: "اكتب كلمة مرور من 8 أحرف أو أكثر.",
@@ -91,9 +98,6 @@ const en: Text = {
   email: "Email", password: "Password", passwordHelp: "8 characters or more",
   noAccount: "No account yet?", haveAccount: "Already have an account?", wait: "One moment…",
 
-  enter: "Enter", demo: "Demo sign-in",
-  demoHelp: "Demo sign-in: type any email to enter right away. We do not save the email or send anything to it, and everyone who enters on this device sees the same data.",
-
   workouts: "Exercises", addWorkout: "Log an exercise", editWorkout: "Edit exercise",
   exercise: "Exercise", pick: "Choose", other: "Another exercise…", otherName: "Exercise name",
   sets: "Sets", reps: "Reps", weight: "Weight (kg)", weightHelp: "Enter 0 for body weight", kg: "kg", bodyWeight: "Body weight",
@@ -116,7 +120,7 @@ const en: Text = {
   goNow: "I'm leaving now", backNow: "I'm back now", atGym: "You have been at the gym since", forgotBack: "Did you forget to log your return? You left",
   backOther: "I came back at another time", backWhen: "When did you come back?", thisWeek: "Visits this week", of: "of", latest: "Latest exercises",
 
-  program: "Training program", noProgram: "Your program has no exercises yet. Add the first one below.",
+  program: "Training program",
   upper: "Upper body", lower: "Lower body", full: "Full body", rest: "Rest day",
   chest: "Chest", back: "Back", shoulders: "Shoulders", arms: "Arms", legs: "Legs", core: "Core", otherMuscle: "Custom",
   upperShort: "Upper", lowerShort: "Lower", fullShort: "Full", restShort: "Rest",
@@ -126,11 +130,20 @@ const en: Text = {
   addToProgram: "Add an exercise to the program", addHelp: "Adding an exercise that is already on that day changes its sets and reps.",
   repsMin: "Fewest reps", repsMax: "Most reps", add: "Add", gymTimes: "Gym times", programSaved: "The exercise is saved in the program.",
 
+  starter: "Use the ready program", starterHelp: "You have no program yet. Start with a ready 4-day upper and lower body program, then change it on the Schedule page. It suits people with about 6 months of training or more.", starterSaved: "The program is added.",
+  summary: "Your week in short", summaryMake: "Write my weekly summary", summaryAgain: "Write a new summary", writing: "Writing the summary…",
+  summaryHelp: "Written by AI, so it can be wrong. Pressing the button sends your exercises and program to OpenRouter, without your email. 3 tries a day.", summarySaved: "The summary is written.",
+
+  account: "My account", privacy: "Privacy", agree: "By creating an account you agree to what is on this page:", accountDeleted: "Your account and all its data are deleted.",
+  deleteAccount: "Delete my account", deleteHelp: "This deletes your account and all your exercises, records, program and visits. It cannot be undone.",
+  deleteSure: "I understand my data will be deleted for good", deleteAsk: "Delete your account and all its data for good?",
+
   saved: "The exercise is saved.", planSaved: "Your plan is saved.", visitSaved: "The time is saved.",
   checkEmail: "We sent a confirmation link to your email. Click it once, then come back here and sign in. If you open it on your phone, the page may not load, but your email is still confirmed.",
   resetSent: "If this email has an account, you will get a link to choose a new password. Open it in this same browser, not on your phone.",
   passwordSaved: "Your new password is saved.",
 
+  eSummary: "The summary could not be written now. Try again in a little while.", eSummaryMany: "You have used your three tries today. Come back tomorrow.", eNoData: "Log at least one exercise from the last 14 days first.",
   eRange: "Reps: two numbers from 1 to 100. The first cannot be larger than the second.", eWeekday: "Choose a day of the week.",
   eEmail: "Enter a valid email, such as name@example.com.",
   ePassword: "Enter a password with 8 characters or more.",

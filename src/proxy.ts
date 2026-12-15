@@ -1,7 +1,7 @@
 // يعمل قبل كل صفحة: يجدد الجلسة، ويتذكر اللغة، ويوجّه الزائر
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { demoCookie, demoKey, settings } from "./lib/settings";
+import { settings } from "./lib/settings";
 import { isLang } from "./lib/text";
 
 const guestPages = ["login", "signup", "forgot"];
@@ -22,8 +22,7 @@ export async function proxy(request: NextRequest) {
       },
     },
   });
-  const demo = !!demoKey();
-  const signedIn = demo ? request.cookies.has(demoCookie) : !!(await supabase.auth.getClaims()).data;
+  const signedIn = !!(await supabase.auth.getClaims()).data;
 
   // إعادة التوجيه تحمل معها الجلسة المجددة حتى لا يخرج العضو من حسابه
   const go = (path: string) => {
@@ -42,8 +41,9 @@ export async function proxy(request: NextRequest) {
   }
   if (!isLang(lang)) return response;
 
-  const guest = demo ? page === "login" : guestPages.includes(page);
-  if (!signedIn && !guest) response = go(`/${lang}/login`);
+  const guest = guestPages.includes(page);
+  // صفحة الخصوصية مفتوحة للجميع
+  if (!signedIn && !guest && page !== "privacy") response = go(`/${lang}/login`);
   else if (signedIn && guest) response = go(`/${lang}`);
   response.cookies.set("lang", lang, { path: "/", maxAge: 31536000, sameSite: "lax" });
   return response;

@@ -135,19 +135,31 @@
 القاعدة تمنع وجود زيارتين مفتوحتين معًا، وتمنع عودة قبل الذهاب أو بعده بأكثر من 24 ساعة.
 ولكل من الجدولين أيضًا `id` و`created_at` و`user_id` كبقية الجداول.
 
-## الدخول التجريبي (مؤقت)
-[الأمر](supabase/migrations/010_demo_access.sql)
+## من الدخول التجريبي إلى الحسابات الحقيقية
+[الأمر](supabase/migrations/015_real_accounts.sql)
 
-- الدخول الآن بأي بريد، بلا كلمة مرور ولا رسالة. البريد لا يُحفظ.
-- البيانات كلها في صفوف بلا صاحب (`user_id` فارغ). لا تفتحها القاعدة إلا لمن يحمل رمزًا سريًا موجودًا في ملف `.env.local` على هذا الحاسوب. وتحفظ القاعدة بصمة الرمز (hash) فقط، في جدول داخلي اسمه `private.demo_access`.
-- لا يعمل هذا الدخول بعد نشر التطبيق.
-- **للعودة إلى الحسابات الحقيقية:** نحذف سطر `DEMO_KEY` من `.env.local`، وننسب الصفوف إلى حساب صاحب التطبيق، ونحذف صف `private.demo_access`.
+- كان الدخول تجريبيًا مدة قصيرة ([الأمر القديم](supabase/migrations/010_demo_access.sql)). أُلغي، وانتقلت الصفوف إلى حساب صاحب التطبيق.
+- كل صف له صاحب الآن (`user_id` لا يكون فارغًا)، ولا يصل إليه غيره. الزائر غير المسجّل لا يصل إلى أي جدول.
+
+## حذف الحساب
+[الأمر](supabase/migrations/016_delete_my_account.sql): دالة (Function) تحذف حساب العضو الذي يستدعيها فقط، فتُحذف معه كل صفوفه.
+
+## جدول `summaries` (الملخص الأسبوعي)
+[الأمر](supabase/migrations/017_summaries.sql). صف لكل محاولة كتابة ملخص.
+
+| العمود | معناه | النوع |
+|---|---|---|
+| `made_on` | يوم الطلب | تاريخ |
+| `attempt` | رقم المحاولة في اليوم | 1 أو 2 أو 3. القاعدة ترفض الرابعة حتى لا ترتفع التكلفة |
+| `lang` | لغة الملخص | `ar` أو `en` |
+| `body` | نص الملخص | نص. فارغ حتى يصل الرد |
+
+وله أيضًا `id` و`created_at` و`user_id`.
 
 ## الفحص الأمني الثاني: 15 ديسمبر 2026
 | الملاحظة | الدرجة | معناها | القرار |
 |---|---|---|---|
-| RLS Enabled No Policy على `private.demo_access` | للعلم | جدول داخلي مقفل على الجميع | مقصود |
-| [Leaked Password Protection Disabled](https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection) | تحذير | سوبابيس لا تقارن كلمات المرور بقوائم الكلمات المسرّبة | لا يؤثر الآن لأن الدخول بلا كلمة مرور. نراجعه قبل إعادة الحسابات |
+| [Leaked Password Protection Disabled](https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection) | تحذير | سوبابيس لا تقارن كلمات المرور بقوائم الكلمات المسرّبة | لم يُفعّل بعد. التطبيق يطلب 8 أحرف على الأقل |
 
 ## جدول `program` (برنامج التمارين)
 [أمر الإنشاء](supabase/migrations/013_program.sql)، و[أمر إدخال البرنامج الأول](supabase/migrations/014_first_program.sql)

@@ -4,7 +4,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { settings } from "./lib/settings";
 import { isLang } from "./lib/text";
 
-const guestPages = ["login", "signup", "forgot"];
+const guestPages = ["enter", "login", "forgot"];
 
 export async function proxy(request: NextRequest) {
   const { url, key } = settings();
@@ -22,7 +22,8 @@ export async function proxy(request: NextRequest) {
       },
     },
   });
-  const signedIn = !!(await supabase.auth.getClaims()).data;
+  const claims = (await supabase.auth.getClaims()).data?.claims;
+  const signedIn = !!claims;
 
   // إعادة التوجيه تحمل معها الجلسة المجددة حتى لا يخرج العضو من حسابه
   const go = (path: string) => {
@@ -43,8 +44,9 @@ export async function proxy(request: NextRequest) {
 
   const guest = guestPages.includes(page);
   // صفحة الخصوصية مفتوحة للجميع
-  if (!signedIn && !guest && page !== "privacy") response = go(`/${lang}/login`);
-  else if (signedIn && guest) response = go(`/${lang}`);
+  if (!signedIn && !guest && page !== "privacy") response = go(`/${lang}/enter`);
+  // صاحب الدفتر التلقائي يستطيع فتح صفحة الدخول لينتقل إلى حساب بالبريد
+  else if (signedIn && guest && (page === "enter" || !claims.is_anonymous)) response = go(`/${lang}`);
   response.cookies.set("lang", lang, { path: "/", maxAge: 31536000, sameSite: "lax" });
   return response;
 }

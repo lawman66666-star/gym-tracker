@@ -11,9 +11,10 @@ export default async function Page({ params, searchParams }: PageProps & { searc
   return (
     <>
       <h1>{t.login}</h1>
+      <p className="quiet">{t.loginHelp}</p>
       <AuthForm mode="login" lang={lang} start={q.link === "failed" ? { error: "eLink" } : q.deleted ? { ok: "accountDeleted" } : {}} />
       <p><Link className="link" href={`/${lang}/forgot`}>{t.forgot}</Link></p>
-      <p className="auth-foot">{t.noAccount} <Link className="link" href={`/${lang}/signup`}>{t.signup}</Link></p>
+      <p className="auth-foot">{t.noAccount} <Link className="link" href={`/${lang}/enter`}>{t.noLogin}</Link></p>
     </>
   );
 }

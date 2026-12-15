@@ -8,11 +8,14 @@ const ar = {
   home: "الرئيسية", signOut: "تسجيل الخروج",
 
   // الحسابات
-  login: "تسجيل الدخول", signup: "إنشاء حساب", forgot: "نسيت كلمة المرور؟",
+  yourDiary: "دفترك", opening: "نفتح دفترك…", retry: "حاول مرة أخرى", noLogin: "افتح التطبيق بدون تسجيل دخول", emailLogin: "الدخول بحساب بريد",
+  deviceOnly: "دفترك محفوظ لهذا الجهاز وهذا المتصفح فقط. إذا مسحت بيانات المتصفح، فلن تستطيع فتحه مرة أخرى.", diaryCode: "رقم دفترك",
+  loginHelp: "لمن لديه حساب بالبريد. سيظهر دفتر الحساب بدل دفتر هذا الجهاز.",
+  login: "تسجيل الدخول", forgot: "نسيت كلمة المرور؟",
   forgotTitle: "استعادة كلمة المرور", forgotHelp: "اكتب بريدك لنرسل إليك رابطًا تختار به كلمة مرور جديدة.", sendLink: "إرسال الرابط",
   newPassword: "كلمة مرور جديدة", savePassword: "حفظ كلمة المرور", changePassword: "تغيير كلمة المرور",
   email: "البريد الإلكتروني", password: "كلمة المرور", passwordHelp: "8 أحرف أو أكثر",
-  noAccount: "ليس لديك حساب؟", haveAccount: "لديك حساب؟", wait: "لحظة…",
+  noAccount: "ليس لديك حساب؟", wait: "لحظة…",
 
   // التمارين
   workouts: "التمارين", addWorkout: "سجّل تمرينًا", editWorkout: "عدّل التمرين",
@@ -55,13 +58,12 @@ const ar = {
   summaryHelp: "يكتبه الذكاء الاصطناعي وقد يخطئ. عند الضغط تُرسل تمارينك وبرنامجك إلى خدمة OpenRouter دون بريدك. 3 محاولات في اليوم.", summarySaved: "كُتب الملخص.",
 
   // الحساب
-  account: "حسابي", privacy: "الخصوصية", agree: "بإنشاء الحساب توافق على ما في صفحة", accountDeleted: "حُذف حسابك وكل بياناته.",
+  account: "حسابي", privacy: "الخصوصية", accountDeleted: "حُذف حسابك وكل بياناته.",
   deleteAccount: "حذف حسابي", deleteHelp: "يُحذف حسابك وكل تمارينك وأرقامك وبرنامجك وزياراتك. لا يمكن التراجع عن ذلك.",
   deleteSure: "أفهم أن بياناتي ستُحذف نهائيًا", deleteAsk: "هل تريد حذف حسابك وكل بياناته نهائيًا؟",
 
   // رسائل النجاح
   saved: "حُفظ التمرين.", planSaved: "حُفظت الخطة.", visitSaved: "سُجّل الوقت.",
-  checkEmail: "أرسلنا رابط تأكيد إلى بريدك. اضغط عليه مرة واحدة، ثم ارجع إلى هنا وسجّل الدخول. إن فتحته من هاتفك فقد تظهر صفحة لا تعمل، لكن بريدك يتأكد.",
   resetSent: "إن كان لهذا البريد حساب، فسيصلك رابط لاختيار كلمة مرور جديدة. افتحه من هذا المتصفح نفسه، لا من الهاتف.",
   passwordSaved: "حُفظت كلمة المرور الجديدة.",
 
@@ -92,11 +94,14 @@ const en: Text = {
   skip: "Skip to content", lost: "This page does not exist", menu: "Menu",
   home: "Home", signOut: "Sign out",
 
-  login: "Sign in", signup: "Create account", forgot: "Forgot your password?",
+  yourDiary: "Your diary", opening: "Opening your diary…", retry: "Try again", noLogin: "Open the app without signing in", emailLogin: "Sign in with an email account",
+  deviceOnly: "Your diary is kept for this device and this browser only. If you clear the browser's data, you cannot open it again.", diaryCode: "Your diary code",
+  loginHelp: "For people who have an email account. Its diary will show instead of this device's diary.",
+  login: "Sign in", forgot: "Forgot your password?",
   forgotTitle: "Reset your password", forgotHelp: "Enter your email and we will send you a link to choose a new password.", sendLink: "Send link",
   newPassword: "New password", savePassword: "Save password", changePassword: "Change password",
   email: "Email", password: "Password", passwordHelp: "8 characters or more",
-  noAccount: "No account yet?", haveAccount: "Already have an account?", wait: "One moment…",
+  noAccount: "No account yet?", wait: "One moment…",
 
   workouts: "Exercises", addWorkout: "Log an exercise", editWorkout: "Edit exercise",
   exercise: "Exercise", pick: "Choose", other: "Another exercise…", otherName: "Exercise name",
@@ -134,12 +139,11 @@ const en: Text = {
   summary: "Your week in short", summaryMake: "Write my weekly summary", summaryAgain: "Write a new summary", writing: "Writing the summary…",
   summaryHelp: "Written by AI, so it can be wrong. Pressing the button sends your exercises and program to OpenRouter, without your email. 3 tries a day.", summarySaved: "The summary is written.",
 
-  account: "My account", privacy: "Privacy", agree: "By creating an account you agree to what is on this page:", accountDeleted: "Your account and all its data are deleted.",
+  account: "My account", privacy: "Privacy", accountDeleted: "Your account and all its data are deleted.",
   deleteAccount: "Delete my account", deleteHelp: "This deletes your account and all your exercises, records, program and visits. It cannot be undone.",
   deleteSure: "I understand my data will be deleted for good", deleteAsk: "Delete your account and all its data for good?",
 
   saved: "The exercise is saved.", planSaved: "Your plan is saved.", visitSaved: "The time is saved.",
-  checkEmail: "We sent a confirmation link to your email. Click it once, then come back here and sign in. If you open it on your phone, the page may not load, but your email is still confirmed.",
   resetSent: "If this email has an account, you will get a link to choose a new password. Open it in this same browser, not on your phone.",
   passwordSaved: "Your new password is saved.",
 

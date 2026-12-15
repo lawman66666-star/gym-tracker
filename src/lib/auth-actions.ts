@@ -26,15 +26,14 @@ export async function login(_: FormState, f: FormData): Promise<FormState> {
   redirect(`/${formLang(f)}`);
 }
 
-export async function signup(_: FormState, f: FormData): Promise<FormState> {
-  const email = str(f, "email").trim(), password = str(f, "password"), lang = formLang(f);
-  if (!emailOk(email)) return { error: "eEmail", email };
-  if (!passwordOk(password)) return { error: "ePassword", email };
-  const { data, error } = await (await db()).auth.signUp({ email, password, options: { emailRedirectTo: confirmUrl(`/${lang}`) } });
-  // البريد المسجّل من قبل يعطي الرسالة نفسها، حتى لا نكشف من لديه حساب
-  if (error && error.code !== "user_already_exists") return { error: explain(error), email };
-  if (data.session) redirect(`/${lang}`);
-  return { ok: "checkEmail", email };
+/** يفتح دفترًا خاصًا بهذا الجهاز، بلا بريد ولا كلمة مرور */
+export async function enter(_: FormState, f: FormData): Promise<FormState> {
+  const { auth } = await db();
+  if (!(await auth.getClaims()).data) {
+    const { error } = await auth.signInAnonymously();
+    if (error) return { error: explain(error) };
+  }
+  redirect(`/${formLang(f)}`);
 }
 
 export async function forgot(_: FormState, f: FormData): Promise<FormState> {

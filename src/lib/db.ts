@@ -22,13 +22,12 @@ export async function db() {
 }
 
 /** هل الزائر داخل التطبيق؟ نتحقق من توقيع جلسته */
-export const signedIn = cache(async () => {
-  return !!(await (await db()).auth.getClaims()).data;
-});
+export const claims = cache(async () => (await (await db()).auth.getClaims()).data?.claims);
+export const signedIn = async () => !!(await claims());
 
-/** يمنع غير المسجّلين، ويعيدهم إلى صفحة الدخول */
+/** يعيد من ليس لديه دفتر إلى صفحة الفتح التلقائي */
 export async function requireUser(lang: Lang) {
-  if (!(await signedIn())) redirect(`/${lang}/login`);
+  if (!(await signedIn())) redirect(`/${lang}/enter`);
 }
 
 /** يوقف الصفحة برسالة واضحة إذا فشلت القراءة */

@@ -27,7 +27,7 @@ A private gym diary and weekly schedule, in Arabic and English.
 - Use colour tokens only (grey, white, black, red, plus the weight-plate colours blue, yellow, green, orange) and logical CSS, never `left`/`right`.
 - Every table has RLS. A member reaches only their own rows.
 - Database calls run on the server only.
-- Sign-in is real: email and password through Supabase. Never add a way around it.
+- No sign-in screen (owner's choice): each device gets its own private diary through Supabase anonymous sign-in (`enter` in `src/lib/auth-actions.ts`). Email sign-in stays for existing accounts. Never make one diary open to everyone.
 - The weekly summary uses OpenRouter (`OPENROUTER_API_KEY`, server only). Without the key the feature hides. If what we keep or send changes, update `src/lib/privacy.ts`.
 - Any table change also updates `DATABASE.md`.
 - The Sport to me shop is a read-only reference. Never edit it from here.

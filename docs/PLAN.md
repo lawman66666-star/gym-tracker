@@ -79,6 +79,11 @@ DATABASE.md           the tables in simple words
   - **Try it:** sign in on the live site from a phone, sign up with a second email, write a summary.
   - **Commit:** `Bring back real accounts and prepare for going online`
 
+- [ ] **M10. No sign-in screen**
+  - The app opens at once. Each device gets its own private diary (Supabase anonymous sign-in). New email accounts are closed in the app, so no outside email sender is needed.
+  - **Try it:** open the site in a new browser, log an exercise, close and reopen it.
+  - **Commit:** `Open the app without a sign-in screen`
+
 ## 3. Tables
 All tables have `id` and `created_at`. From M4, all have `user_id`.
 

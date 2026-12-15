@@ -1,12 +1,15 @@
 import Link from "next/link";
 import { logout } from "@/lib/auth-actions";
+import { claims } from "@/lib/db";
 import { text, type Lang } from "@/lib/text";
 import { LangSwitch } from "./LangSwitch";
 import { Logo } from "./Logo";
 import { Nav } from "./Nav";
 
-export function Header({ lang }: { lang: Lang }) {
+export async function Header({ lang }: { lang: Lang }) {
   const t = text[lang];
+  // الخروج من دفتر تلقائي يفقده إلى الأبد، فلا نعرض الزر
+  const device = (await claims())?.is_anonymous;
   return (
     <header className="top">
       <div className="wrap topbar">
@@ -15,7 +18,7 @@ export function Header({ lang }: { lang: Lang }) {
         <div className="tools">
           <Link className="tool" href={`/${lang}/account`}>{t.account}</Link>
           <LangSwitch lang={lang} />
-          <form action={logout}><input type="hidden" name="lang" value={lang} /><button className="tool">{t.signOut}</button></form>
+          {!device && <form action={logout}><input type="hidden" name="lang" value={lang} /><button className="tool">{t.signOut}</button></form>}
         </div>
       </div>
     </header>

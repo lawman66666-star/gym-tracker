@@ -57,15 +57,16 @@ DATABASE.md           the tables in simple words
   - Tables change: each row gets an owner (`user_id`) and RLS rules.
   - **Try it:** choose a language, sign up, confirm the email, sign in. Signed-out visitors are sent to sign in.
   - **Commit:** `Add language choice and email accounts`
-- [ ] **M5. Exercises and records**
-  - Records update by themselves in the database. The 10 rows are given to the owner's account.
+  - **Still open:** the owner asked for a demo sign-in for now (any email, this computer only). The real account screens are built, but a first real sign-in has not been tried.
+- [x] **M5. Exercises and records**
+  - Records update by themselves in the database. The 10 rows go to the owner's account when real accounts return.
   - **Try it:** add, edit and delete an exercise and watch its record. A second user cannot read the rows.
   - **Commit:** `Add exercise diary and records`
-- [ ] **M6. Schedule**
+- [x] **M6. Schedule**
   - Tables: `weekly_plan`, `visits`
   - **Try it:** set a plan, press leave and return, forget one return and fix it, open the calendar file.
   - **Commit:** `Add weekly plan and visits`
-- [ ] **M7. Final check**
+- [x] **M7. Final check**
   - Both languages, phone size, security advice again, data still there after a new session.
   - **Commit:** `Finish version 1`
 
@@ -85,4 +86,5 @@ All tables have `id` and `created_at`. From M4, all have `user_id`.
 | Any push | The owner chose to stay local for now. Push only if they ask |
 | M3 refill | The owner reads the delete SQL and says yes |
 | M4 | The owner allows this project to use its own Supabase key |
+| Real accounts return | Remove `DEMO_KEY`, give the unowned rows to the owner, delete the row in `private.demo_access` |
 | Other people sign up | Email service, privacy notice, account deletion, publishing |

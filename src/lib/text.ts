@@ -13,10 +13,37 @@ const ar = {
   newPassword: "كلمة مرور جديدة", savePassword: "حفظ كلمة المرور", changePassword: "تغيير كلمة المرور",
   email: "البريد الإلكتروني", password: "كلمة المرور", passwordHelp: "8 أحرف أو أكثر",
   noAccount: "ليس لديك حساب؟", haveAccount: "لديك حساب؟", wait: "لحظة…",
-  signedInAs: "دخلت بحساب",
-  ready: "حسابك جاهز", readyHelp: "صفحات التمارين والجدول هي المرحلة التالية من البناء.",
+
+  enter: "دخول", demo: "دخول تجريبي",
+  demoHelp: "دخول تجريبي: اكتب أي بريد لتدخل مباشرة. لا نحفظ البريد ولا نرسل إليه شيئًا، وكل من يدخل من هذا الجهاز يرى البيانات نفسها.",
+
+  // التمارين
+  workouts: "التمارين", addWorkout: "سجّل تمرينًا", editWorkout: "عدّل التمرين",
+  exercise: "التمرين", pick: "اختر", other: "تمرين آخر…", otherName: "اسم التمرين",
+  sets: "المجموعات", reps: "التكرارات", weight: "الوزن (كجم)", weightHelp: "اكتب 0 لوزن الجسم", kg: "كجم", bodyWeight: "وزن الجسم",
+  day: "اليوم", feeling: "شعورك بعد التمرين (اختياري)", none: "لم أحدد", great: "ممتاز", good: "جيد", tired: "متعب",
+  allDone: "أكملت كل التكرارات", notDone: "لم تكتمل التكرارات",
+  save: "حفظ", cancel: "إلغاء", edit: "تعديل", del: "حذف", sureDel: "هل تريد الحذف؟ لا يمكن التراجع عنه.",
+  diary: "سجل التمارين", filter: "عرض", all: "كل التمارين", older: "عرض الأقدم",
+  noWorkouts: "لا توجد تمارين بعد. سجّل أول تمرين وسيظهر هنا.", noMatch: "لا توجد صفوف لهذا التمرين.", isRecord: "رقم قياسي",
+
+  // الأرقام القياسية
+  records: "الأرقام القياسية", strength: "القوة التقديرية", liftedReal: "رفعت فعلًا",
+  recordsHelp: "القوة التقديرية هي أثقل وزن يُتوقع أن ترفعه مرة واحدة، وليست وزنًا رفعته: الوزن × (1 + التكرارات ÷ 30). نحسبها من التمارين المكتملة فقط.",
+  noRecords: "سجّل تمرينًا مكتملًا وسيظهر رقمك القياسي هنا.",
+
+  // الجدول
+  schedule: "الجدول", plan: "خطتك الأسبوعية", planHelp: "اختر أيام النادي، ثم وقت الذهاب ووقت العودة.",
+  leaveAt: "الذهاب", returnAt: "العودة", savePlan: "حفظ الخطة",
+  calendar: "تحميل ملف التقويم", calendarHelp: "افتح الملف في تقويم هاتفك لينبهك قبل الموعد بنصف ساعة. إذا غيّرت الخطة، فاحذف المواعيد القديمة من التقويم وحمّل الملف من جديد.",
+  visits: "زياراتك للنادي", noVisits: "لا توجد زيارات بعد. اضغط «ذهبت الآن» في الصفحة الرئيسية عند خروجك.",
+  leftAt: "ذهبت", returnedAt: "عدت", duration: "المدة", still: "لم تعد بعد", hour: "س", minute: "د",
+  next: "موعدك القادم", today: "اليوم", tomorrow: "غدًا", noPlan: "لم تحدد مواعيدك بعد", makePlan: "حدّد خطتك الأسبوعية",
+  goNow: "ذهبت الآن", backNow: "عدت الآن", atGym: "أنت في النادي منذ", forgotBack: "هل نسيت تسجيل عودتك؟ ذهبت",
+  backOther: "عدت في وقت آخر", backWhen: "متى عدت؟", thisWeek: "زيارات هذا الأسبوع", of: "من", latest: "آخر التمارين",
 
   // رسائل النجاح
+  saved: "حُفظ التمرين.", planSaved: "حُفظت الخطة.", visitSaved: "سُجّل الوقت.",
   checkEmail: "أرسلنا رابط تأكيد إلى بريدك. اضغط عليه مرة واحدة، ثم ارجع إلى هنا وسجّل الدخول. إن فتحته من هاتفك فقد تظهر صفحة لا تعمل، لكن بريدك يتأكد.",
   resetSent: "إن كان لهذا البريد حساب، فسيصلك رابط لاختيار كلمة مرور جديدة. افتحه من هذا المتصفح نفسه، لا من الهاتف.",
   passwordSaved: "حُفظت كلمة المرور الجديدة.",
@@ -31,6 +58,11 @@ const ar = {
   eMany: "محاولات كثيرة في وقت قصير. انتظر ساعة ثم حاول مرة أخرى.",
   eNotAllowed: "لا نستطيع إرسال رسائل إلى هذا البريد الآن. استخدم بريد صاحب التطبيق.",
   eLink: "انتهت صلاحية الرابط أو فُتح من متصفح آخر. إن كنت قد أكدت بريدك، فسجّل الدخول. وإلا فاطلب رابطًا جديدًا.",
+  eExercise: "اختر التمرين، أو اكتب اسمه (60 حرفًا على الأكثر).",
+  eSets: "المجموعات: رقم صحيح من 1 إلى 20.", eReps: "التكرارات: رقم صحيح من 1 إلى 100.", eWeight: "الوزن: رقم من 0 إلى 500 كجم.", eDay: "اختر يومًا صحيحًا، ليس بعد اليوم.",
+  eTimes: "اكتب وقت الذهاب ووقت العودة لكل يوم اخترته، ويجب أن يختلفا.",
+  eOpen: "لديك زيارة مفتوحة. سجّل عودتك منها أولًا.", eBack: "وقت العودة يجب أن يكون بعد الذهاب، وليس في المستقبل، وخلال 24 ساعة منه.",
+  eGone: "لم نجد هذا الصف. ربما حُذف من قبل.",
   eServer: "تعذّر الاتصال بالخادم. تحقق من الإنترنت وحاول مرة أخرى.",
 };
 export type Text = typeof ar;
@@ -46,9 +78,33 @@ const en: Text = {
   newPassword: "New password", savePassword: "Save password", changePassword: "Change password",
   email: "Email", password: "Password", passwordHelp: "8 characters or more",
   noAccount: "No account yet?", haveAccount: "Already have an account?", wait: "One moment…",
-  signedInAs: "Signed in as",
-  ready: "Your account is ready", readyHelp: "The exercise and schedule pages are the next stage of the build.",
 
+  enter: "Enter", demo: "Demo sign-in",
+  demoHelp: "Demo sign-in: type any email to enter right away. We do not save the email or send anything to it, and everyone who enters on this device sees the same data.",
+
+  workouts: "Exercises", addWorkout: "Log an exercise", editWorkout: "Edit exercise",
+  exercise: "Exercise", pick: "Choose", other: "Another exercise…", otherName: "Exercise name",
+  sets: "Sets", reps: "Reps", weight: "Weight (kg)", weightHelp: "Enter 0 for body weight", kg: "kg", bodyWeight: "Body weight",
+  day: "Day", feeling: "How you felt after (optional)", none: "Not set", great: "Great", good: "Good", tired: "Tired",
+  allDone: "I finished all the reps", notDone: "Reps not finished",
+  save: "Save", cancel: "Cancel", edit: "Edit", del: "Delete", sureDel: "Delete this? It cannot be undone.",
+  diary: "Exercise diary", filter: "Show", all: "All exercises", older: "Show older",
+  noWorkouts: "No exercises yet. Log your first one and it will appear here.", noMatch: "No entries for this exercise.", isRecord: "Record",
+
+  records: "Records", strength: "Estimated strength", liftedReal: "Actually lifted",
+  recordsHelp: "Estimated strength is the heaviest weight you could probably lift once, not a weight you lifted: weight × (1 + reps ÷ 30). Only finished exercises count.",
+  noRecords: "Log a finished exercise and your record will appear here.",
+
+  schedule: "Schedule", plan: "Your weekly plan", planHelp: "Choose your gym days, then when you leave and when you return.",
+  leaveAt: "Leave", returnAt: "Return", savePlan: "Save plan",
+  calendar: "Download calendar file", calendarHelp: "Open the file in your phone's calendar to get a reminder half an hour before. If you change the plan, delete the old events from your calendar and download the file again.",
+  visits: "Your gym visits", noVisits: "No visits yet. Press “I'm leaving now” on the home page when you go.",
+  leftAt: "Left", returnedAt: "Returned", duration: "Time", still: "Not back yet", hour: "h", minute: "m",
+  next: "Your next gym time", today: "Today", tomorrow: "Tomorrow", noPlan: "You have no gym times yet", makePlan: "Set your weekly plan",
+  goNow: "I'm leaving now", backNow: "I'm back now", atGym: "You have been at the gym since", forgotBack: "Did you forget to log your return? You left",
+  backOther: "I came back at another time", backWhen: "When did you come back?", thisWeek: "Visits this week", of: "of", latest: "Latest exercises",
+
+  saved: "The exercise is saved.", planSaved: "Your plan is saved.", visitSaved: "The time is saved.",
   checkEmail: "We sent a confirmation link to your email. Click it once, then come back here and sign in. If you open it on your phone, the page may not load, but your email is still confirmed.",
   resetSent: "If this email has an account, you will get a link to choose a new password. Open it in this same browser, not on your phone.",
   passwordSaved: "Your new password is saved.",
@@ -62,6 +118,11 @@ const en: Text = {
   eMany: "Too many tries in a short time. Wait an hour, then try again.",
   eNotAllowed: "We cannot send messages to this email yet. Use the app owner's email.",
   eLink: "This link has expired or was opened in another browser. If you already confirmed your email, sign in. Otherwise, ask for a new link.",
+  eExercise: "Choose an exercise, or type its name (60 characters at most).",
+  eSets: "Sets: a whole number from 1 to 20.", eReps: "Reps: a whole number from 1 to 100.", eWeight: "Weight: a number from 0 to 500 kg.", eDay: "Choose a valid day, not after today.",
+  eTimes: "Enter a leaving and a return time for each day you chose. They must be different.",
+  eOpen: "You have an open visit. Log your return first.", eBack: "The return must be after you left, not in the future, and within 24 hours.",
+  eGone: "We could not find this entry. It may already be deleted.",
   eServer: "Could not reach the server. Check your connection and try again.",
 };
 export const text = { ar, en };

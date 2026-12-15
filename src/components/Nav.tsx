@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { text, type Lang, type Text } from "@/lib/text";
 
-const pages: [string, keyof Text][] = [["", "home"]];
+const pages: [string, keyof Text][] = [["", "home"], ["workouts", "workouts"], ["records", "records"], ["schedule", "schedule"]];
 
 export function Nav({ lang }: { lang: Lang }) {
   const t = text[lang], path = usePathname();

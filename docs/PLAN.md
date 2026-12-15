@@ -44,7 +44,7 @@ DATABASE.md           the tables in simple words
   - Change one row only. Add `feeling` and fill it in every row.
   - **Try it:** Table Editor shows one changed row, and no empty feeling.
   - **Commits:** one for each step
-- [ ] **M3. Level 3: link, refill and security**
+- [x] **M3. Level 3: link, refill and security**
   - Add `record_id` to `workouts`, then ask a question that needs both tables.
   - Show the owner the SQL that empties `workouts`. Run it only after the owner says yes. Add 10 real rows.
   - Run the Supabase security advice and write each warning in simple words.

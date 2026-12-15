@@ -97,3 +97,6 @@
 | الملاحظة | الجدولان | معناها | ماذا نفعل؟ |
 |---|---|---|---|
 | [RLS Enabled No Policy](https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy) | `workouts` و`personal_records` | الباب مقفل، ولم نعطِ أحدًا مفتاحًا بعد | هذا مقصود الآن. عند بناء الحسابات نضيف قاعدة: كل عضو يصل إلى صفوفه وحده |
+
+## عمود اختياري: `photo_path` (صورة التقدّم)
+نص اختياري، وكل خاناته فارغة (NULL) الآن. سيحمل لاحقًا **مكان** الصورة، لا الصورة نفسها، مثل كتابة «المرفق رقم 3» في مذكرة. [الأمر](supabase/migrations/008_workouts_photo_path.sql)

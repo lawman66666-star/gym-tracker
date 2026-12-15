@@ -17,8 +17,8 @@ const ar = {
   ready: "حسابك جاهز", readyHelp: "صفحات التمارين والجدول هي المرحلة التالية من البناء.",
 
   // رسائل النجاح
-  checkEmail: "أرسلنا رابط تأكيد إلى بريدك. افتحه من هذا المتصفح لإكمال إنشاء الحساب. إن كان لديك حساب بهذا البريد، فسجّل الدخول مباشرة.",
-  resetSent: "إن كان لهذا البريد حساب، فسيصلك رابط لاختيار كلمة مرور جديدة. افتحه من هذا المتصفح.",
+  checkEmail: "أرسلنا رابط تأكيد إلى بريدك. اضغط عليه مرة واحدة، ثم ارجع إلى هنا وسجّل الدخول. إن فتحته من هاتفك فقد تظهر صفحة لا تعمل، لكن بريدك يتأكد.",
+  resetSent: "إن كان لهذا البريد حساب، فسيصلك رابط لاختيار كلمة مرور جديدة. افتحه من هذا المتصفح نفسه، لا من الهاتف.",
   passwordSaved: "حُفظت كلمة المرور الجديدة.",
 
   // رسائل الخطأ
@@ -49,8 +49,8 @@ const en: Text = {
   signedInAs: "Signed in as",
   ready: "Your account is ready", readyHelp: "The exercise and schedule pages are the next stage of the build.",
 
-  checkEmail: "We sent a confirmation link to your email. Open it in this browser to finish creating your account. If you already have an account with this email, sign in instead.",
-  resetSent: "If this email has an account, you will get a link to choose a new password. Open it in this browser.",
+  checkEmail: "We sent a confirmation link to your email. Click it once, then come back here and sign in. If you open it on your phone, the page may not load, but your email is still confirmed.",
+  resetSent: "If this email has an account, you will get a link to choose a new password. Open it in this same browser, not on your phone.",
   passwordSaved: "Your new password is saved.",
 
   eEmail: "Enter a valid email, such as name@example.com.",

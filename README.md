@@ -16,4 +16,6 @@ A gym diary, weekly program and schedule, in Arabic and English. Built with Next
    ```
 4. `npm run dev`, then open http://localhost:3001
 
+Live site: https://gym-tracker-gamma-sage.vercel.app
+
 The database is explained in Arabic in [DATABASE.md](DATABASE.md).

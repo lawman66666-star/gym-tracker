@@ -19,6 +19,7 @@ A private gym diary and weekly schedule, in Arabic and English.
 ## Owner's rules (full text in the global CLAUDE.md, which wins on any conflict)
 - The owner is not technical. Explain every SQL command in simple Arabic, English terms in brackets.
 - Commit to local Git without asking. Ask before every push to GitHub.
+- A push to `main` publishes the live site on Vercel at once.
 - Ask before using any key, and before any step that deletes data.
 
 ## Rules from the plan

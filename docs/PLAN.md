@@ -75,7 +75,7 @@ DATABASE.md           the tables in simple words
   - **Commit:** `Add training program and redesign the app`
 - [ ] **M9. Online**
   - Real accounts again, account deletion, privacy page, ready program for new members, weekly AI summary (table: `summaries`).
-  - Public GitHub repo, Vercel hosting. Anyone may sign up, so Supabase needs an outside email sender.
+  - Public GitHub repo, Vercel hosting: https://gym-tracker-gamma-sage.vercel.app (live). Anyone may sign up, so Supabase needs an outside email sender.
   - **Try it:** sign in on the live site from a phone, sign up with a second email, write a summary.
   - **Commit:** `Bring back real accounts and prepare for going online`
 

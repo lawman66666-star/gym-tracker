@@ -27,3 +27,4 @@
 | الأمر | معناه | ملفه |
 |---|---|---|
 | `CREATE TABLE` | أنشئ جدولًا بهذه الأعمدة والشروط | [001](supabase/migrations/001_workouts_table.sql) |
+| `INSERT INTO` | أضف صفوفًا جديدة إلى الجدول | [002](supabase/migrations/002_first_workouts.sql) |

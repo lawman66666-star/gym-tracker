@@ -148,3 +148,19 @@
 |---|---|---|---|
 | RLS Enabled No Policy على `private.demo_access` | للعلم | جدول داخلي مقفل على الجميع | مقصود |
 | [Leaked Password Protection Disabled](https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection) | تحذير | سوبابيس لا تقارن كلمات المرور بقوائم الكلمات المسرّبة | لا يؤثر الآن لأن الدخول بلا كلمة مرور. نراجعه قبل إعادة الحسابات |
+
+## جدول `program` (برنامج التمارين)
+[أمر الإنشاء](supabase/migrations/013_program.sql)، و[أمر إدخال البرنامج الأول](supabase/migrations/014_first_program.sql)
+
+صف لكل تمرين مطلوب في يوم. الفرق بينه وبين `workouts`: هذا ما **تنوي** فعله، وذاك ما **فعلته**.
+
+| العمود | معناه | النوع |
+|---|---|---|
+| `weekday` | اليوم | رقم: 0 الأحد، و6 السبت |
+| `exercise` | رمز التمرين، أو اسمه إن كتبته بنفسك | نص. لا يتكرر في اليوم نفسه |
+| `sets` | عدد المجموعات المطلوبة | رقم من 1 إلى 20 |
+| `reps_min` و`reps_max` | أقل تكرار وأعلى تكرار، مثل 8 إلى 12 | رقم من 1 إلى 100 |
+
+وله أيضًا `id` و`created_at` و`user_id` كبقية الجداول، وقفل RLS نفسه.
+
+البرنامج الأول: علوي/سفلي، 4 أيام، 26 صفًا. مبني على [Jefit](https://www.jefit.com/blog/4-day-upper-lower-split) و[Muscle Evo](https://muscleevo.net/upper-lower-split/) مع تعديل في الترتيب.

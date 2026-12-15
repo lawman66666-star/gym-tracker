@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { LangSwitch } from "@/components/LangSwitch";
 import { Logo } from "@/components/Logo";
+import { BarArt } from "@/components/Plates";
 import { pageText, type PageProps } from "@/lib/page";
 
 export default async function Layout({ params, children }: PageProps & { children: ReactNode }) {
@@ -10,6 +11,7 @@ export default async function Layout({ params, children }: PageProps & { childre
       <header className="auth-side">
         <span className="logo"><Logo />{t.brand}</span>
         <p>{t.about}</p>
+        <BarArt />
       </header>
       <div className="auth-main">
         <LangSwitch lang={lang} />

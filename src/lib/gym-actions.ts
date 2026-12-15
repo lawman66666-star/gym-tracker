@@ -33,7 +33,10 @@ export async function saveWorkout(_: GymState, f: FormData): Promise<GymState> {
   const table = (await db()).from("workouts"), id = idOf(f);
   if (!id) {
     const { error } = await table.insert(row);
-    return error ? fail("eServer") : done("saved");
+    if (error) return fail("eServer");
+    // جاء من قائمة اليوم: نعيده إليها ليكمل التمرين التالي
+    if (f.has("from_program")) redirect(`/${lang}`);
+    return done("saved");
   }
   const { data, error } = await table.update(row).eq("id", id).select("id");
   if (error) return fail("eServer");
@@ -41,7 +44,7 @@ export async function saveWorkout(_: GymState, f: FormData): Promise<GymState> {
   redirect(`/${lang}/workouts`);
 }
 
-async function remove(table: "workouts" | "visits", f: FormData) {
+async function remove(table: "workouts" | "visits" | "program", f: FormData) {
   await requireUser(formLang(f));
   const { error } = await (await db()).from(table).delete().eq("id", idOf(f));
   if (error) throw new Error(`Supabase: ${error.message}`);
@@ -49,6 +52,21 @@ async function remove(table: "workouts" | "visits", f: FormData) {
 }
 export const deleteWorkout = async (f: FormData) => remove("workouts", f);
 export const deleteVisit = async (f: FormData) => remove("visits", f);
+export const deleteProgramItem = async (f: FormData) => remove("program", f);
+
+/** يضيف تمرينًا إلى يوم في البرنامج، أو يحدّثه إن كان موجودًا فيه */
+export async function saveProgramItem(_: GymState, f: FormData): Promise<GymState> {
+  await requireUser(formLang(f));
+  const exercise = cleanExercise(str(f, "exercise"), str(f, "other"));
+  const weekday = str(f, "weekday"), sets = str(f, "sets"), min = str(f, "reps_min"), max = str(f, "reps_max");
+  if (!/^[0-6]$/.test(weekday)) return fail("eWeekday");
+  if (!exercise) return fail("eExercise");
+  if (!whole(sets, 20)) return fail("eSets");
+  if (!whole(min, 100) || !whole(max, 100) || +min > +max) return fail("eRange");
+  const { error } = await (await db()).from("program")
+    .upsert({ weekday: +weekday, exercise, sets: +sets, reps_min: +min, reps_max: +max }, { onConflict: "user_id,weekday,exercise" });
+  return error ? fail("eServer") : done("programSaved");
+}
 
 /** يحفظ أيام الخطة المختارة، ويحذف غير المختارة */
 export async function savePlan(_: GymState, f: FormData): Promise<GymState> {

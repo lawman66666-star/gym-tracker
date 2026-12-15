@@ -11,7 +11,7 @@ export function PlanForm({ lang, plan }: { lang: Lang; plan: PlanDay[] }) {
   const [state, action, pending] = useActionState(savePlan, {});
   return (
     <form className="card plan" noValidate onSubmit={(e) => { e.preventDefault(); const f = new FormData(e.currentTarget); startTransition(() => action(f)); }}>
-      <h2>{t.plan}</h2>
+      <h2>{t.gymTimes}</h2>
       <p>{t.planHelp}</p>
       <input type="hidden" name="lang" value={lang} />
       <ul>{[0, 1, 2, 3, 4, 5, 6].map((d) => <Day key={d} d={d} lang={lang} saved={plan.find((p) => p.weekday === d)} />)}</ul>

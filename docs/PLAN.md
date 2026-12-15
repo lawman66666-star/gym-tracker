@@ -69,6 +69,10 @@ DATABASE.md           the tables in simple words
 - [x] **M7. Final check**
   - Both languages, phone size, security advice again, data still there after a new session.
   - **Commit:** `Finish version 1`
+- [x] **M8. Training program and new design**
+  - Table: `program`. The owner asked for a researched 4-day program, a more professional look, and more colours.
+  - **Try it:** choose a day on the home page, log an exercise from it, then add and delete one in Schedule.
+  - **Commit:** `Add training program and redesign the app`
 
 ## 3. Tables
 All tables have `id` and `created_at`. From M4, all have `user_id`.
@@ -79,6 +83,7 @@ All tables have `id` and `created_at`. From M4, all have `user_id`.
 | `personal_records` | The best entry for each exercise |
 | `weekly_plan` | Leaving and return time for each gym day |
 | `visits` | Real leaving and return times |
+| `program` | The exercises planned for each weekday, with sets and reps |
 
 ## 4. Decisions needed before certain steps
 | Before | Decision |

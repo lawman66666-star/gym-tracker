@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { exerciseName } from "@/lib/exercises";
 import { text, type Lang } from "@/lib/text";
 import type { Workout } from "@/lib/types";
+import { Disc } from "./Plates";
 
 /** هل هذا الصف هو نفسه الرقم القياسي المرتبط به؟ */
 const isRecord = (w: Workout) => {
@@ -12,7 +13,8 @@ const isRecord = (w: Workout) => {
 export function WorkoutLine({ w, lang, children }: { w: Workout; lang: Lang; children?: ReactNode }) {
   const t = text[lang];
   return (
-    <li className="line">
+    <li className="line with-disc">
+      <Disc exercise={w.exercise} />
       <div>
         <h3>{exerciseName(w.exercise, lang)} {isRecord(w) && <span className="tag tag-red">{t.isRecord}</span>}</h3>
         <p>

@@ -23,7 +23,7 @@ A private gym diary and weekly schedule, in Arabic and English.
 
 ## Rules from the plan
 - Every text needs Arabic and English.
-- Use colour tokens only (grey, white, black, red) and logical CSS, never `left`/`right`.
+- Use colour tokens only (grey, white, black, red, plus the weight-plate colours blue, yellow, green, orange) and logical CSS, never `left`/`right`.
 - Every table has RLS. A member reaches only their own rows.
 - Database calls run on the server only.
 - Sign-in is a demo for now (`DEMO_KEY` in `.env.local`, this computer only). Keep the real account code. See DATABASE.md to switch back.

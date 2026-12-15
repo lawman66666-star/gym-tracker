@@ -7,6 +7,9 @@ const locale = { ar: "ar-u-nu-latn-ca-gregory", en: "en-GB" };
 export const showDay = (day: string, lang: Lang) =>
   new Intl.DateTimeFormat(locale[lang], { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${day}T00:00:00Z`));
 
+/** اسم اليوم القصير للشريط الأسبوعي */
+export const shortDay = (n: number, lang: Lang) => (lang === "ar" ? weekdayName(n, lang).replace(/^ال/, "") : weekdayName(n, lang).slice(0, 3));
+
 /** 0 = الأحد */
 export const weekdayName = (n: number, lang: Lang) =>
   new Intl.DateTimeFormat(locale[lang], { weekday: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2023, 0, 1 + n)));

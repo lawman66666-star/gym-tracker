@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Barbell, Disc } from "@/components/Plates";
 import { showDay } from "@/lib/dates";
 import { db, requireUser, rows } from "@/lib/db";
 import { exerciseName } from "@/lib/exercises";
@@ -21,14 +22,19 @@ export default async function Page(p: PageProps) {
       <ul className="records">
         {records.map((r) => (
           <li key={r.id}>
-            <h2>{exerciseName(r.exercise, lang)}</h2>
-            <p className="big"><bdi>{r.estimated_strength_kg}</bdi> <small>{t.kg}</small></p>
-            <p className="big-label">{t.strength}</p>
-            <p>{t.liftedReal}: <strong>{r.best_weight_kg ? <><bdi>{r.best_weight_kg}</bdi> {t.kg}</> : t.bodyWeight}</strong> · {t.reps} {r.best_reps}</p>
-            <p className="quiet">{showDay(r.achieved_on, lang)}</p>
+            <div>
+              <h2><Disc exercise={r.exercise} />{exerciseName(r.exercise, lang)}</h2>
+              <p className="quiet">{showDay(r.achieved_on, lang)}</p>
+            </div>
+            <Barbell exercise={r.exercise} kg={r.best_weight_kg} lang={lang} />
+            <div className="numbers">
+              <p><strong className="big">{r.best_weight_kg ? <><bdi>{r.best_weight_kg}</bdi> <small>{t.kg}</small></> : <small>{t.bodyWeight}</small>}</strong><span className="quiet">{t.liftedReal} · {t.reps}&nbsp;{r.best_reps}</span></p>
+              <p><strong className="big soft"><bdi>{r.estimated_strength_kg}</bdi> <small>{t.kg}</small></strong><span className="quiet">{t.strength}</span></p>
+            </div>
           </li>
         ))}
       </ul>
+      {records.length > 0 && <p className="quiet after">{t.platesHelp}</p>}
     </>
   );
 }

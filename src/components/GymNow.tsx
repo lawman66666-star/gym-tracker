@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { startTransition, useActionState } from "react";
-import { localDay, showTime, weekdayName } from "@/lib/dates";
+import { localDay, showDay, showTime, weekdayName } from "@/lib/dates";
 import { backFromGym, goToGym } from "@/lib/gym-actions";
 import { text, type Lang } from "@/lib/text";
 import type { PlanDay, Visit } from "@/lib/types";
@@ -24,7 +24,10 @@ function nextTime(plan: PlanDay[], now: number) {
   }
 }
 
-export function GymNow({ lang, plan, visits }: { lang: Lang; plan: PlanDay[]; visits: Visit[] }) {
+type Kind = "upper" | "lower" | "full" | "rest";
+
+/** kind: نوع تمرين اليوم في البرنامج */
+export function GymNow({ lang, plan, visits, kind }: { lang: Lang; plan: PlanDay[]; visits: Visit[]; kind: Kind }) {
   const t = text[lang], now = useNow();
   const [went, go, going] = useActionState(goToGym, {});
   const [came, back, coming] = useActionState(backFromGym, {});
@@ -63,13 +66,11 @@ export function GymNow({ lang, plan, visits }: { lang: Lang; plan: PlanDay[]; vi
   const days = new Set(visits.filter((v) => Date.parse(v.left_at) >= sunday.getTime()).map((v) => localDay(new Date(v.left_at)))).size;
   return (
     <section className="now">
+      <p>{showDay(localDay(new Date(now)), lang)}</p>
+      <p className="now-big">{t[kind]}</p>
       {next ? (
-        <>
-          <p>{t.next}</p>
-          <p className="now-big">{next.in === 0 ? t.today : next.in === 1 ? t.tomorrow : weekdayName(next.weekday, lang)} <span>{showTime(next.leave_at, lang)}</span></p>
-          <p>{t.returnAt} {showTime(next.return_at, lang)}</p>
-        </>
-      ) : <><p className="now-big">{t.noPlan}</p><p><Link className="link" href={`/${lang}/schedule`}>{t.makePlan}</Link></p></>}
+        <p>{t.next}: <strong>{next.in === 0 ? t.today : next.in === 1 ? t.tomorrow : weekdayName(next.weekday, lang)} {showTime(next.leave_at, lang)}</strong> · {t.returnAt} {showTime(next.return_at, lang)}</p>
+      ) : <p>{t.noPlan}. <Link className="link" href={`/${lang}/schedule#times`}>{t.makePlan}</Link></p>}
       <form action={go}>{hidden}<button className="btn btn-red" disabled={going}>{going ? t.wait : t.goNow}</button></form>
       {plan.length > 0 && <p className="now-week">{t.thisWeek}: <strong>{days} {t.of} {plan.length}</strong></p>}
       <Message state={went.error ? went : came} lang={lang} />

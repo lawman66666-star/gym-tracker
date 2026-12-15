@@ -8,11 +8,11 @@ import { db, requireUser, rows } from "@/lib/db";
 import { exerciseName, isReady } from "@/lib/exercises";
 import { deleteWorkout } from "@/lib/gym-actions";
 import { pageText, type PageProps } from "@/lib/page";
-import { workoutColumns, type Workout } from "@/lib/types";
+import { programColumns, workoutColumns, type ProgramItem, type Workout } from "@/lib/types";
 
 export const generateMetadata = async (p: PageProps): Promise<Metadata> => ({ title: (await pageText(p)).t.workouts });
 
-type Search = { exercise?: string | string[]; edit?: string; show?: string };
+type Search = { exercise?: string | string[]; edit?: string; log?: string; show?: string };
 
 export default async function Page({ params, searchParams }: PageProps & { searchParams: Promise<Search> }) {
   const { lang, t } = await pageText({ params });
@@ -20,23 +20,30 @@ export default async function Page({ params, searchParams }: PageProps & { searc
   const q = await searchParams;
   const only = typeof q.exercise === "string" ? q.exercise : "";
   const show = Math.min(Math.max(Number(q.show) || 50, 50), 900), edit = Number(q.edit) || 0;
+  // log: تمرين من البرنامج نجهّز خاناته بآخر وزن
+  const log = !edit && typeof q.log === "string" ? q.log : "";
 
   const supabase = await db();
   let list = supabase.from("workouts").select(workoutColumns).order("trained_on", { ascending: false }).order("id", { ascending: false }).limit(show + 1);
   if (only) list = list.eq("exercise", only);
-  const [found, names, editing] = await Promise.all([
+  const [found, names, editing, goal, last] = await Promise.all([
     list, supabase.from("workouts").select("exercise").order("id", { ascending: false }),
     edit ? supabase.from("workouts").select(workoutColumns).eq("id", edit) : null,
+    log ? supabase.from("program").select(programColumns).eq("exercise", log).limit(1) : null,
+    log ? supabase.from("workouts").select("weight_kg").eq("exercise", log).order("trained_on", { ascending: false }).order("id", { ascending: false }).limit(1) : null,
   ]);
   const all = rows<Workout>(found), workouts = all.slice(0, show);
   const used = [...new Set(rows<{ exercise: string }>(names).map((x) => x.exercise))];
-  const row = editing ? rows<Workout>(editing)[0] : undefined;
+  const target = goal ? rows<ProgramItem>(goal)[0] : undefined;
+  const row = editing ? rows<Workout>(editing)[0]
+    : target && { exercise: log, sets: target.sets, reps: target.reps_max, weight_kg: rows<{ weight_kg: number }>(last!)[0]?.weight_kg };
+  const own = [...new Set([...used, ...(target ? [log] : [])])].filter((n) => !isReady(n));
   const days = Map.groupBy(workouts, (w) => w.trained_on);
   const link = (x: Record<string, string>) => `/${lang}/workouts?${new URLSearchParams({ ...(only && { exercise: only }), ...x })}`;
 
   return (
-    <div className="two">
-      <WorkoutForm key={row?.id ?? "new"} lang={lang} own={used.filter((n) => !isReady(n))} row={row} />
+    <div className="two form-first">
+      <WorkoutForm key={edit || log || "new"} lang={lang} own={own} row={row} />
       <section>
         <h1>{t.diary}</h1>
         {used.length > 1 && (
@@ -47,8 +54,8 @@ export default async function Page({ params, searchParams }: PageProps & { searc
         )}
         {!workouts.length && <p className="empty">{only ? t.noMatch : t.noWorkouts}</p>}
         {[...days].map(([day, list]) => (
-          <div key={day} className="day">
-            <h2>{showDay(day, lang)}</h2>
+          <div key={day} className="day panel">
+            <div className="head"><h2>{showDay(day, lang)}</h2><p className="quiet">{t.total} <bdi>{Math.round(list.reduce((n, w) => n + w.sets * w.reps * w.weight_kg, 0)).toLocaleString("en")}</bdi> {t.kg}</p></div>
             <ul>
               {list.map((w) => (
                 <WorkoutLine key={w.id} w={w} lang={lang}>

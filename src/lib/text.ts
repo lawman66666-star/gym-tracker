@@ -42,6 +42,17 @@ const ar = {
   goNow: "ذهبت الآن", backNow: "عدت الآن", atGym: "أنت في النادي منذ", forgotBack: "هل نسيت تسجيل عودتك؟ ذهبت",
   backOther: "عدت في وقت آخر", backWhen: "متى عدت؟", thisWeek: "زيارات هذا الأسبوع", of: "من", latest: "آخر التمارين",
 
+  // البرنامج
+  program: "برنامج التمارين", noProgram: "لا توجد تمارين في برنامجك بعد. أضف أول تمرين من الأسفل.",
+  upper: "تمرين علوي", lower: "تمرين سفلي", full: "تمرين كامل الجسم", rest: "يوم راحة",
+  chest: "الصدر", back: "الظهر", shoulders: "الأكتاف", arms: "الذراعان", legs: "الأرجل", core: "البطن", otherMuscle: "تمرين خاص",
+  upperShort: "علوي", lowerShort: "سفلي", fullShort: "كامل", restShort: "راحة",
+  restHelp: "لا تمارين في هذا اليوم. الراحة جزء من البرنامج.", lastWeight: "آخر وزن", logIt: "سجّل", logged: "سُجّل", week: "أيام الأسبوع",
+  muscleWeek: "مجموعات هذا الأسبوع", muscleHelp: "ما أنجزته من المجموعات المطلوبة لكل عضلة.",
+  countEx: "التمارين", total: "الإجمالي", perSide: "لكل جهة", platesHelp: "الأقراص محسوبة على بار وزنه 20 كجم.",
+  addToProgram: "أضف تمرينًا إلى البرنامج", addHelp: "إذا أضفت تمرينًا موجودًا في اليوم نفسه، تتغير مجموعاته وتكراراته.",
+  repsMin: "أقل تكرار", repsMax: "أعلى تكرار", add: "إضافة", gymTimes: "أوقات النادي", programSaved: "حُفظ التمرين في البرنامج.",
+
   // رسائل النجاح
   saved: "حُفظ التمرين.", planSaved: "حُفظت الخطة.", visitSaved: "سُجّل الوقت.",
   checkEmail: "أرسلنا رابط تأكيد إلى بريدك. اضغط عليه مرة واحدة، ثم ارجع إلى هنا وسجّل الدخول. إن فتحته من هاتفك فقد تظهر صفحة لا تعمل، لكن بريدك يتأكد.",
@@ -49,6 +60,7 @@ const ar = {
   passwordSaved: "حُفظت كلمة المرور الجديدة.",
 
   // رسائل الخطأ
+  eRange: "التكرارات: رقمان من 1 إلى 100، والأول ليس أكبر من الثاني.", eWeekday: "اختر يومًا من الأسبوع.",
   eEmail: "اكتب بريدًا صحيحًا، مثل name@example.com.",
   ePassword: "اكتب كلمة مرور من 8 أحرف أو أكثر.",
   eLogin: "البريد أو كلمة المرور غير صحيحة.",
@@ -104,11 +116,22 @@ const en: Text = {
   goNow: "I'm leaving now", backNow: "I'm back now", atGym: "You have been at the gym since", forgotBack: "Did you forget to log your return? You left",
   backOther: "I came back at another time", backWhen: "When did you come back?", thisWeek: "Visits this week", of: "of", latest: "Latest exercises",
 
+  program: "Training program", noProgram: "Your program has no exercises yet. Add the first one below.",
+  upper: "Upper body", lower: "Lower body", full: "Full body", rest: "Rest day",
+  chest: "Chest", back: "Back", shoulders: "Shoulders", arms: "Arms", legs: "Legs", core: "Core", otherMuscle: "Custom",
+  upperShort: "Upper", lowerShort: "Lower", fullShort: "Full", restShort: "Rest",
+  restHelp: "No exercises on this day. Rest is part of the program.", lastWeight: "Last weight", logIt: "Log", logged: "Logged", week: "Days of the week",
+  muscleWeek: "Sets this week", muscleHelp: "How many of the planned sets you have done for each muscle.",
+  countEx: "Exercises", total: "Total", perSide: "Each side", platesHelp: "Plates are worked out for a 20 kg bar.",
+  addToProgram: "Add an exercise to the program", addHelp: "Adding an exercise that is already on that day changes its sets and reps.",
+  repsMin: "Fewest reps", repsMax: "Most reps", add: "Add", gymTimes: "Gym times", programSaved: "The exercise is saved in the program.",
+
   saved: "The exercise is saved.", planSaved: "Your plan is saved.", visitSaved: "The time is saved.",
   checkEmail: "We sent a confirmation link to your email. Click it once, then come back here and sign in. If you open it on your phone, the page may not load, but your email is still confirmed.",
   resetSent: "If this email has an account, you will get a link to choose a new password. Open it in this same browser, not on your phone.",
   passwordSaved: "Your new password is saved.",
 
+  eRange: "Reps: two numbers from 1 to 100. The first cannot be larger than the second.", eWeekday: "Choose a day of the week.",
   eEmail: "Enter a valid email, such as name@example.com.",
   ePassword: "Enter a password with 8 characters or more.",
   eLogin: "The email or password is not correct.",

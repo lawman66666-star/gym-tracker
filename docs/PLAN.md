@@ -33,13 +33,13 @@ DATABASE.md           the tables in simple words
 ## 2. Milestones
 
 ### Phase A — Learn the database
-- [ ] **M1. Core: main table**
+- [x] **M1. Core: main table**
   - Create the Supabase project and the `workouts` table, locked with RLS.
   - Add 3 real rows. Answer two questions: "Which exercise has the heaviest weight?" and "How many kg did I lift in each exercise (sets × reps × weight)?"
   - Write `DATABASE.md`.
   - **Try it:** open Table Editor. See 3 rows and compare the answers.
   - **Commits:** `Create workouts table`, `Add three workouts`, `Answer two questions`
-- [ ] **M2. Level 2: records and feeling**
+- [x] **M2. Level 2: records and feeling**
   - Create `personal_records` and explain how it connects.
   - Change one row only. Add `feeling` and fill it in every row.
   - **Try it:** Table Editor shows one changed row, and no empty feeling.
@@ -82,7 +82,7 @@ All tables have `id` and `created_at`. From M4, all have `user_id`.
 ## 4. Decisions needed before certain steps
 | Before | Decision |
 |---|---|
-| End of M1, and every push | Push to GitHub? Private or public? |
+| Any push | The owner chose to stay local for now. Push only if they ask |
 | M3 refill | The owner reads the delete SQL and says yes |
 | M4 | The owner allows this project to use its own Supabase key |
 | Other people sign up | Email service, privacy notice, account deletion, publishing |

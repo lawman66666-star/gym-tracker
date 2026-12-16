@@ -14,7 +14,9 @@ export function WorkoutLine({ w, lang, children }: { w: Workout; lang: Lang; chi
   const t = text[lang];
   return (
     <li className="line with-disc">
-      <Disc exercise={w.exercise} />
+      {w.photo_url
+        ? <a className="photo" href={w.photo_url} target="_blank" rel="noreferrer"><img src={w.photo_url} alt={`${t.photoOf} ${exerciseName(w.exercise, lang)}`} width={64} height={64} loading="lazy" /><Disc exercise={w.exercise} /></a>
+        : <span className="photo"><Disc exercise={w.exercise} /></span>}
       <div>
         <h3>{exerciseName(w.exercise, lang)} {isRecord(w) && <span className="tag tag-red">{t.isRecord}</span>}</h3>
         <p>

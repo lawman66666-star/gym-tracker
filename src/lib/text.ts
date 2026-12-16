@@ -27,6 +27,12 @@ const ar = {
   diary: "سجل التمارين", filter: "عرض", all: "كل التمارين", older: "عرض الأقدم",
   noWorkouts: "لا توجد تمارين بعد. سجّل أول تمرين وسيظهر هنا.", noMatch: "لا توجد صفوف لهذا التمرين.", isRecord: "رقم قياسي",
 
+  // صورة التمرين
+  photo: "صورة التقدّم (اختياري)", photoPick: "اختر صورة", photoChange: "اختر صورة أخرى", photoRemove: "إزالة الصورة", photoPreview: "معاينة الصورة", photoOf: "صورة", saving: "نحفظ…",
+  photoHelp: "صورة واحدة حتى 5 ميجابايت. من لديه رابط الصورة يستطيع فتحها، ولا يمكن حذف ملفها من التطبيق بعد الحفظ.",
+  ePhotoType: "هذا الملف ليس صورة. اختر صورة من فضلك.", ePhotoSize: "الصورة أكبر من 5 ميجابايت. اختر صورة أصغر من فضلك.",
+  ePhotoRead: "لم نستطع قراءة هذه الصورة. جرّب صورة أخرى.", ePhotoSend: "تعذّر رفع الصورة، ولم يُحفظ التمرين. حاول مرة أخرى، أو أزل الصورة واحفظ.",
+
   // الأرقام القياسية
   records: "الأرقام القياسية", strength: "القوة التقديرية", liftedReal: "رفعت فعلًا",
   recordsHelp: "القوة التقديرية هي أثقل وزن يُتوقع أن ترفعه مرة واحدة، وليست وزنًا رفعته: الوزن × (1 + التكرارات ÷ 30). نحسبها من التمارين المكتملة فقط.",
@@ -59,7 +65,7 @@ const ar = {
 
   // الحساب
   account: "حسابي", privacy: "الخصوصية", accountDeleted: "حُذف حسابك وكل بياناته.",
-  deleteAccount: "حذف حسابي", deleteHelp: "يُحذف حسابك وكل تمارينك وأرقامك وبرنامجك وزياراتك. لا يمكن التراجع عن ذلك.",
+  deleteAccount: "حذف حسابي", deleteHelp: "يُحذف حسابك وكل تمارينك وأرقامك وبرنامجك وزياراتك. لا يمكن التراجع عن ذلك. ملفات الصور لا تُحذف تلقائيًا، ويحذفها صاحب التطبيق.",
   deleteSure: "أفهم أن بياناتي ستُحذف نهائيًا", deleteAsk: "هل تريد حذف حسابك وكل بياناته نهائيًا؟",
 
   // رسائل النجاح
@@ -112,6 +118,11 @@ const en: Text = {
   diary: "Exercise diary", filter: "Show", all: "All exercises", older: "Show older",
   noWorkouts: "No exercises yet. Log your first one and it will appear here.", noMatch: "No entries for this exercise.", isRecord: "Record",
 
+  photo: "Progress photo (optional)", photoPick: "Choose a photo", photoChange: "Choose another photo", photoRemove: "Remove photo", photoPreview: "Photo preview", photoOf: "Photo:", saving: "Saving…",
+  photoHelp: "One photo, up to 5 MB. Anyone with the photo's link can open it, and its file cannot be deleted from the app once saved.",
+  ePhotoType: "This file is not a photo. Please choose a photo.", ePhotoSize: "This photo is larger than 5 MB. Please choose a smaller one.",
+  ePhotoRead: "We could not read this photo. Try another one.", ePhotoSend: "The photo could not be uploaded, and the exercise was not saved. Try again, or remove the photo and save.",
+
   records: "Records", strength: "Estimated strength", liftedReal: "Actually lifted",
   recordsHelp: "Estimated strength is the heaviest weight you could probably lift once, not a weight you lifted: weight × (1 + reps ÷ 30). Only finished exercises count.",
   noRecords: "Log a finished exercise and your record will appear here.",
@@ -140,7 +151,7 @@ const en: Text = {
   summaryHelp: "Written by AI, so it can be wrong. Pressing the button sends your exercises and program to OpenRouter, without your email. 3 tries a day.", summarySaved: "The summary is written.",
 
   account: "My account", privacy: "Privacy", accountDeleted: "Your account and all its data are deleted.",
-  deleteAccount: "Delete my account", deleteHelp: "This deletes your account and all your exercises, records, program and visits. It cannot be undone.",
+  deleteAccount: "Delete my account", deleteHelp: "This deletes your account and all your exercises, records, program and visits. It cannot be undone. Photo files are not deleted automatically; the app owner removes them.",
   deleteSure: "I understand my data will be deleted for good", deleteAsk: "Delete your account and all its data for good?",
 
   saved: "The exercise is saved.", planSaved: "Your plan is saved.", visitSaved: "The time is saved.",

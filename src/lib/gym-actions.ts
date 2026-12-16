@@ -3,6 +3,7 @@ import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import { db, requireUser } from "./db";
 import { cleanExercise } from "./exercises";
+import { uploadPhoto } from "./photos";
 import { starter } from "./starter";
 import { aiReady, writeSummary } from "./summary";
 import { formLang, type Text } from "./text";
@@ -28,9 +29,14 @@ export async function saveWorkout(_: GymState, f: FormData): Promise<GymState> {
   // نسمح بيوم زائد لأن توقيت الجهاز قد يسبق توقيت الخادم
   if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !(Date.parse(`${day}T00:00:00Z`) <= Date.now() + 14 * 3600e3) || day < "2000") return fail("eDay");
 
+  const file = f.get("photo");
+  const photo = file instanceof File && file.size ? await uploadPhoto(file) : null;
+  if (photo && "error" in photo) return fail(photo.error);
+
   const row = {
     exercise, sets: +sets, reps: +reps, weight_kg: +weight, trained_on: day, all_reps_done: f.has("all_reps_done"),
     feeling: ["great", "good", "tired"].includes(feeling) ? feeling : null,
+    ...(photo ? { photo_url: photo.url } : f.has("remove_photo") && { photo_url: null }),
   };
   const table = (await db()).from("workouts"), id = idOf(f);
   if (!id) {

@@ -84,6 +84,12 @@ DATABASE.md           the tables in simple words
   - **Try it:** open the site in a new browser, log an exercise, close and reopen it.
   - **Commit:** `Open the app without a sign-in screen`
 
+- [ ] **M11. Photos and an AI note for each exercise** (CODED task: Files and Server Logic)
+  - Public bucket `progress-photos` (for now) and the optional `photo_url` column. Photos only, 5 MB at most, stored as WebP. Preview before saving, placeholder when there is none.
+  - Edge function `workout-note` writes a short note after each new exercise. The OpenRouter key lives in Supabase Secrets only. The member can change the note before it is saved.
+  - **Try it:** on a phone, log an exercise with a camera photo, change the note, save it.
+  - **Commit:** `Add progress photos`, then `Add an AI note after each exercise`
+
 ## 3. Tables
 All tables have `id` and `created_at`. From M4, all have `user_id`.
 

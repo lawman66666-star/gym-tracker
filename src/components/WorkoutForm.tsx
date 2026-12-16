@@ -1,12 +1,13 @@
 "use client";
 import Link from "next/link";
-import { startTransition, useActionState } from "react";
+import { startTransition, useActionState, useState } from "react";
 import { saveWorkout } from "@/lib/gym-actions";
 import { text, type Lang } from "@/lib/text";
 import type { Workout } from "@/lib/types";
 import { useToday } from "./clock";
 import { ExercisePicker } from "./ExercisePicker";
 import { Message } from "./Message";
+import { PhotoField } from "./PhotoField";
 
 /** row: صف نعدّله، أو قيم جاهزة لتمرين جديد من البرنامج */
 type Props = { lang: Lang; own: string[]; row?: Partial<Workout> & { exercise: string } };
@@ -14,23 +15,24 @@ type Props = { lang: Lang; own: string[]; row?: Partial<Workout> & { exercise: s
 export function WorkoutForm({ lang, own, row }: Props) {
   const t = text[lang];
   const [state, action, pending] = useActionState(saveWorkout, {});
+  const [busy, setBusy] = useState(false); // نجهّز الصورة
   return (
     // نرسل النموذج بأنفسنا حتى لا تُمسح الخانات عند وجود خطأ
     <form className="card workout-form" noValidate onSubmit={(e) => { e.preventDefault(); const f = new FormData(e.currentTarget); startTransition(() => action(f)); }}>
       <h2>{row?.id ? t.editWorkout : t.addWorkout}</h2>
       <input type="hidden" name="lang" value={lang} />
       {row && (row.id ? <input type="hidden" name="id" value={row.id} /> : <input type="hidden" name="from_program" value="1" />)}
-      <Fields key={state.ok ? state.at : "first"} lang={lang} own={own} row={row} />
+      <Fields key={state.ok ? state.at : "first"} lang={lang} own={own} row={row} onBusy={setBusy} />
       <Message state={state} lang={lang} />
       <div className="actions">
-        <button className="btn btn-red" disabled={pending}>{pending ? t.wait : t.save}</button>
+        <button className="btn btn-red" disabled={pending || busy}>{pending ? t.saving : t.save}</button>
         {row && <Link className="btn btn-line" href={row.id ? `/${lang}/workouts` : `/${lang}`}>{t.cancel}</Link>}
       </div>
     </form>
   );
 }
 
-function Fields({ lang, own, row }: Props) {
+function Fields({ lang, own, row, onBusy }: Props & { onBusy: (busy: boolean) => void }) {
   const t = text[lang], today = useToday();
   return (
     <div className="fields">
@@ -50,6 +52,7 @@ function Fields({ lang, own, row }: Props) {
         ))}
       </fieldset>
       <label className="check wide"><input type="checkbox" name="all_reps_done" defaultChecked={row?.all_reps_done ?? true} />{t.allDone}</label>
+      <PhotoField lang={lang} saved={row?.photo_url} onBusy={onBusy} />
     </div>
   );
 }

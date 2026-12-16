@@ -33,6 +33,11 @@ const ar = {
   ePhotoType: "هذا الملف ليس صورة. اختر صورة من فضلك.", ePhotoSize: "الصورة أكبر من 5 ميجابايت. اختر صورة أصغر من فضلك.",
   ePhotoRead: "لم نستطع قراءة هذه الصورة. جرّب صورة أخرى.", ePhotoSend: "تعذّر رفع الصورة، ولم يُحفظ التمرين. حاول مرة أخرى، أو أزل الصورة واحفظ.",
 
+  // الملاحظة الذكية بعد التمرين
+  noteTitle: "ملاحظة على:", noteThinking: "أفكر في ملاحظة لك…", noteEdit: "عدّلها كما تحب قبل حفظها", noteOf: "الملاحظة (اختياري)", noteSave: "حفظ الملاحظة", noteSkip: "بدون ملاحظة",
+  noteHelp: "يكتبها الذكاء الاصطناعي وقد يخطئ. لا تُحفظ إلا إذا ضغطت الزر.", noteSaved: "حُفظت الملاحظة مع التمرين.", backToday: "العودة إلى تمارين اليوم",
+  eNote: "حُفظ تمرينك، لكن تعذّرت كتابة الملاحظة الآن. يمكنك كتابتها بنفسك.", eNoteEmpty: "اكتب الملاحظة أولًا.",
+
   // الأرقام القياسية
   records: "الأرقام القياسية", strength: "القوة التقديرية", liftedReal: "رفعت فعلًا",
   recordsHelp: "القوة التقديرية هي أثقل وزن يُتوقع أن ترفعه مرة واحدة، وليست وزنًا رفعته: الوزن × (1 + التكرارات ÷ 30). نحسبها من التمارين المكتملة فقط.",
@@ -122,6 +127,10 @@ const en: Text = {
   photoHelp: "One photo, up to 5 MB. Anyone with the photo's link can open it, and its file cannot be deleted from the app once saved.",
   ePhotoType: "This file is not a photo. Please choose a photo.", ePhotoSize: "This photo is larger than 5 MB. Please choose a smaller one.",
   ePhotoRead: "We could not read this photo. Try another one.", ePhotoSend: "The photo could not be uploaded, and the exercise was not saved. Try again, or remove the photo and save.",
+
+  noteTitle: "Note on:", noteThinking: "Thinking of a note for you…", noteEdit: "Change it as you like before you save it", noteOf: "Note (optional)", noteSave: "Save note", noteSkip: "No note",
+  noteHelp: "Written by AI, so it can be wrong. It is kept only if you press the button.", noteSaved: "The note is saved with the exercise.", backToday: "Back to today's exercises",
+  eNote: "Your exercise is saved, but the note could not be written now. You can write one yourself.", eNoteEmpty: "Write the note first.",
 
   records: "Records", strength: "Estimated strength", liftedReal: "Actually lifted",
   recordsHelp: "Estimated strength is the heaviest weight you could probably lift once, not a weight you lifted: weight × (1 + reps ÷ 30). Only finished exercises count.",

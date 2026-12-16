@@ -2,14 +2,20 @@
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import { db, requireUser } from "./db";
-import { cleanExercise } from "./exercises";
+import { cleanExercise, exerciseName } from "./exercises";
 import { uploadPhoto } from "./photos";
+import { settings } from "./settings";
 import { starter } from "./starter";
 import { aiReady, writeSummary } from "./summary";
 import { formLang, type Text } from "./text";
 import { programColumns, type PlanDay, type ProgramItem } from "./types";
 
-export type GymState = { error?: keyof Text; ok?: keyof Text; at?: number };
+/** تمرين حُفظ الآن، وما يحتاجه المتصفح ليطلب ملاحظته من دالة سوبابيس */
+export type Fresh = {
+  id: number; url: string; key: string; token: string;
+  workout: { lang: string; exercise: string; sets: number; reps: number; weight_kg: number; all_reps_done: boolean };
+};
+export type GymState = { error?: keyof Text; ok?: keyof Text; at?: number; fresh?: Fresh };
 const str = (f: FormData, name: string) => String(f.get(name) ?? "").trim();
 const idOf = (f: FormData) => Number(str(f, "id"));
 const fail = (error: keyof Text): GymState => ({ error, at: Date.now() });
@@ -37,19 +43,36 @@ export async function saveWorkout(_: GymState, f: FormData): Promise<GymState> {
     exercise, sets: +sets, reps: +reps, weight_kg: +weight, trained_on: day, all_reps_done: f.has("all_reps_done"),
     feeling: ["great", "good", "tired"].includes(feeling) ? feeling : null,
     ...(photo ? { photo_url: photo.url } : f.has("remove_photo") && { photo_url: null }),
+    ...(f.has("note") && { note: str(f, "note").slice(0, 500) || null }),
   };
-  const table = (await db()).from("workouts"), id = idOf(f);
+  const supabase = await db(), table = supabase.from("workouts"), id = idOf(f);
   if (!id) {
-    const { error } = await table.insert(row);
+    const { data, error } = await table.insert(row).select("id").single();
     if (error) return fail("eServer");
-    // جاء من قائمة اليوم: نعيده إليها ليكمل التمرين التالي
-    if (f.has("from_program")) redirect(`/${lang}`);
-    return done("saved");
+    const token = (await supabase.auth.getSession()).data.session?.access_token ?? "";
+    const { url, key } = settings();
+    return {
+      ...done("saved"),
+      fresh: {
+        id: data.id, url: `${url}/functions/v1/workout-note`, key, token,
+        workout: { lang, exercise: exerciseName(exercise, lang), sets: row.sets, reps: row.reps, weight_kg: row.weight_kg, all_reps_done: row.all_reps_done },
+      },
+    };
   }
   const { data, error } = await table.update(row).eq("id", id).select("id");
   if (error) return fail("eServer");
   if (!data.length) return fail("eGone");
   redirect(`/${lang}/workouts`);
+}
+
+/** يحفظ الملاحظة بعد أن يراها العضو أو يعدّلها */
+export async function saveNote(_: GymState, f: FormData): Promise<GymState> {
+  await requireUser(formLang(f));
+  const note = str(f, "note").slice(0, 500);
+  if (!note) return fail("eNoteEmpty");
+  const { data, error } = await (await db()).from("workouts").update({ note }).eq("id", idOf(f)).select("id");
+  if (error) return fail("eServer");
+  return data.length ? done("noteSaved") : fail("eGone");
 }
 
 async function remove(table: "workouts" | "visits" | "program", f: FormData) {

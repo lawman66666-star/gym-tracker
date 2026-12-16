@@ -24,6 +24,7 @@ export function WorkoutLine({ w, lang, children }: { w: Workout; lang: Lang; chi
           {w.feeling && <> · {t[w.feeling]}</>}
           {!w.all_reps_done && <> · <strong>{t.notDone}</strong></>}
         </p>
+        {w.note && <p className="note">{w.note}</p>}
       </div>
       <strong className="line-weight">{w.weight_kg ? <><bdi>{w.weight_kg}</bdi> <small>{t.kg}</small></> : <small>{t.bodyWeight}</small>}</strong>
       {children && <div className="line-tools">{children}</div>}

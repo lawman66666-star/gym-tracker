@@ -7,6 +7,7 @@ import type { Workout } from "@/lib/types";
 import { useToday } from "./clock";
 import { ExercisePicker } from "./ExercisePicker";
 import { Message } from "./Message";
+import { NoteDraft } from "./NoteDraft";
 import { PhotoField } from "./PhotoField";
 
 /** row: صف نعدّله، أو قيم جاهزة لتمرين جديد من البرنامج */
@@ -16,8 +17,17 @@ export function WorkoutForm({ lang, own, row }: Props) {
   const t = text[lang];
   const [state, action, pending] = useActionState(saveWorkout, {});
   const [busy, setBusy] = useState(false); // نجهّز الصورة
+  const draft = state.fresh && <NoteDraft key={state.fresh.id} lang={lang} fresh={state.fresh} />;
+  // جاء من قائمة اليوم: نعرض الملاحظة، ثم يعود إلى القائمة ليكمل التمرين التالي
+  if (draft && row && !row.id) return (
+    <div className="form-side">
+      <div className="card"><Message state={state} lang={lang} /><Link className="btn btn-red" href={`/${lang}`}>{t.backToday}</Link></div>
+      {draft}
+    </div>
+  );
   return (
-    // نرسل النموذج بأنفسنا حتى لا تُمسح الخانات عند وجود خطأ
+    <div className="form-side">
+    {/* نرسل النموذج بأنفسنا حتى لا تُمسح الخانات عند وجود خطأ */}
     <form className="card workout-form" noValidate onSubmit={(e) => { e.preventDefault(); const f = new FormData(e.currentTarget); startTransition(() => action(f)); }}>
       <h2>{row?.id ? t.editWorkout : t.addWorkout}</h2>
       <input type="hidden" name="lang" value={lang} />
@@ -29,6 +39,8 @@ export function WorkoutForm({ lang, own, row }: Props) {
         {row && <Link className="btn btn-line" href={row.id ? `/${lang}/workouts` : `/${lang}`}>{t.cancel}</Link>}
       </div>
     </form>
+    {draft}
+    </div>
   );
 }
 
@@ -53,6 +65,7 @@ function Fields({ lang, own, row, onBusy }: Props & { onBusy: (busy: boolean) =>
       </fieldset>
       <label className="check wide"><input type="checkbox" name="all_reps_done" defaultChecked={row?.all_reps_done ?? true} />{t.allDone}</label>
       <PhotoField lang={lang} saved={row?.photo_url} onBusy={onBusy} />
+      {row?.id && <div className="field wide"><label htmlFor="note">{t.noteOf}</label><textarea id="note" name="note" rows={3} maxLength={500} defaultValue={row.note ?? ""} /></div>}
     </div>
   );
 }

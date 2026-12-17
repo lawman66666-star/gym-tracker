@@ -13,7 +13,7 @@ const passwordOk = (x: string) => x.length >= 8 && x.length <= 72;
 const messages: Record<string, keyof Text> = {
   invalid_credentials: "eLogin", email_not_confirmed: "eConfirm", weak_password: "eWeak", same_password: "eSame",
   over_email_send_rate_limit: "eMany", over_request_rate_limit: "eMany",
-  email_address_not_authorized: "eNotAllowed", email_address_invalid: "eEmail", validation_failed: "eEmail",
+  email_address_not_authorized: "eNotAllowed", email_exists: "eExists", email_address_invalid: "eEmail", validation_failed: "eEmail",
 };
 const explain = (e: { code?: string }): keyof Text => messages[e.code ?? ""] ?? "eServer";
 const confirmUrl = (next: string) => `${process.env.SITE_URL ?? "http://localhost:3001"}/auth/confirm?next=${encodeURIComponent(next)}`;
@@ -34,6 +34,16 @@ export async function enter(_: FormState, f: FormData): Promise<FormState> {
     if (error) return { error: explain(error) };
   }
   redirect(`/${formLang(f)}`);
+}
+
+/** يربط دفتر هذا الجهاز ببريد صاحبه. تبقى التمارين كما هي، وتُختار كلمة المرور بعد فتح رابط التأكيد */
+export async function linkEmail(_: FormState, f: FormData): Promise<FormState> {
+  const email = str(f, "email").trim();
+  if (!emailOk(email)) return { error: "eEmail", email };
+  const { auth } = await db();
+  if (!(await auth.getClaims()).data?.claims.is_anonymous) return { error: "eServer", email };
+  const { error } = await auth.updateUser({ email }, { emailRedirectTo: confirmUrl(`/${formLang(f)}/new-password`) });
+  return error ? { error: explain(error), email } : { ok: "linkSent", email };
 }
 
 export async function forgot(_: FormState, f: FormData): Promise<FormState> {

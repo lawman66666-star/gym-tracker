@@ -90,6 +90,12 @@ DATABASE.md           the tables in simple words
   - **Try it:** on a phone, log an exercise with a camera photo, change the note, save it.
   - **Commit:** `Add progress photos`, then `Add an AI note after each exercise`
 
+- [ ] **M12. Keep a diary with an email**
+  - The app still opens without a sign-in screen. On "My account", a member can link the device's diary to an email: confirmation link, then a password. The account keeps the same id, so every row stays. No table change.
+  - Supabase's own email sender writes only to the owner's Supabase team, about two messages an hour. Other people need an outside sender (Resend needs a domain).
+  - **Try it:** on the live site, link a diary to an email, open the link in the same browser, choose a password, then sign in on a second device and see the same exercises.
+  - **Commit:** `Let members keep their diary with an email`
+
 ## 3. Tables
 All tables have `id` and `created_at`. From M4, all have `user_id`.
 

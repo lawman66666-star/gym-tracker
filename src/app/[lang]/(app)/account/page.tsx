@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AuthForm } from "@/components/AuthForm";
 import { DeleteAccount } from "@/components/DeleteAccount";
-import { claims, requireUser } from "@/lib/db";
+import { db, requireUser } from "@/lib/db";
 import { pageText, type PageProps } from "@/lib/page";
 
 export const generateMetadata = async (p: PageProps): Promise<Metadata> => ({ title: (await pageText(p)).t.account });
@@ -9,15 +10,19 @@ export const generateMetadata = async (p: PageProps): Promise<Metadata> => ({ ti
 export default async function Page(p: PageProps) {
   const { lang, t } = await pageText(p);
   await requireUser(lang);
-  const me = await claims();
+  // نسأل سوبابيس مباشرة، فقد يكون البريد تأكد قبل قليل من جهاز آخر
+  const me = (await (await db()).auth.getUser()).data.user;
   return (
     <div className="narrow account">
       <h1>{t.account}</h1>
       <section className="panel stack">
         {me?.is_anonymous ? <>
-          <p>{t.diaryCode}<br /><strong dir="ltr">{me.sub.slice(0, 8)}</strong></p>
+          <p>{t.diaryCode}<br /><strong dir="ltr">{me.id.slice(0, 8)}</strong></p>
           <p>{t.deviceOnly}</p>
-          <Link className="btn btn-dark" href={`/${lang}/login`}>{t.emailLogin}</Link>
+          <h2>{t.linkTitle}</h2>
+          <p>{t.linkHelp}</p>
+          <AuthForm mode="link" lang={lang} />
+          <p>{t.haveAccount} <Link className="link" href={`/${lang}/login`}>{t.login}</Link></p>
         </> : <>
           <p>{t.email}<br /><strong dir="ltr">{me?.email}</strong></p>
           <Link className="btn btn-dark" href={`/${lang}/new-password`}>{t.changePassword}</Link>

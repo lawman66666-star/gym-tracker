@@ -1,12 +1,13 @@
 "use client";
 import { useActionState } from "react";
-import { forgot, login, savePassword, type FormState } from "@/lib/auth-actions";
+import { forgot, linkEmail, login, savePassword, type FormState } from "@/lib/auth-actions";
 import { text, type Lang } from "@/lib/text";
 import { Submit } from "./Submit";
 
 const modes = {
   login: { action: login, button: "login", email: true, password: "current-password" },
   forgot: { action: forgot, button: "sendLink", email: true, password: null },
+  link: { action: linkEmail, button: "sendLink", email: true, password: null },
   reset: { action: savePassword, button: "savePassword", email: false, password: "new-password" },
 } as const;
 

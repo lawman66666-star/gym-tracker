@@ -7,7 +7,7 @@ import { Submit } from "./Submit";
 const modes = {
   login: { action: login, button: "login", email: true, password: "current-password" },
   forgot: { action: forgot, button: "sendLink", email: true, password: null },
-  link: { action: linkEmail, button: "sendLink", email: true, password: null },
+  link: { action: linkEmail, button: "linkButton", email: true, password: null },
   reset: { action: savePassword, button: "savePassword", email: false, password: "new-password" },
 } as const;
 

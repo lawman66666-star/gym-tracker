@@ -36,14 +36,17 @@ export async function enter(_: FormState, f: FormData): Promise<FormState> {
   redirect(`/${formLang(f)}`);
 }
 
-/** يربط دفتر هذا الجهاز ببريد صاحبه. تبقى التمارين كما هي، وتُختار كلمة المرور بعد فتح رابط التأكيد */
+/** يربط دفتر هذا الجهاز ببريد صاحبه. تبقى التمارين كما هي، وتُختار كلمة المرور بعد فتح رابط التأكيد، أو مباشرة إذا كان التأكيد مطفأً في سوبابيس */
 export async function linkEmail(_: FormState, f: FormData): Promise<FormState> {
   const email = str(f, "email").trim();
   if (!emailOk(email)) return { error: "eEmail", email };
   const { auth } = await db();
   if (!(await auth.getClaims()).data?.claims.is_anonymous) return { error: "eServer", email };
-  const { error } = await auth.updateUser({ email }, { emailRedirectTo: confirmUrl(`/${formLang(f)}/new-password`) });
-  return error ? { error: explain(error), email } : { ok: "linkSent", email };
+  const { data, error } = await auth.updateUser({ email }, { emailRedirectTo: confirmUrl(`/${formLang(f)}/new-password`) });
+  if (error) return { error: explain(error), email };
+  if (!data.user.email) return { ok: "linkSent", email };
+  await auth.refreshSession(); // لتعرف الجلسة أن الدفتر صار حسابًا ببريد
+  redirect(`/${formLang(f)}/new-password`);
 }
 
 export async function forgot(_: FormState, f: FormData): Promise<FormState> {

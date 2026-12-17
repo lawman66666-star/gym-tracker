@@ -19,6 +19,14 @@ const ar = {
   email: "البريد الإلكتروني", password: "كلمة المرور", passwordHelp: "8 أحرف أو أكثر",
   noAccount: "ليس لديك حساب؟", wait: "لحظة…",
 
+  // الأدوار
+  manage: "الإدارة", yourRole: "دورك:", super_admin: "المدير العام", coach: "مدرّب", coaches: "المدرّبون", members: "الأعضاء", open: "افتح",
+  membersHelp: "اطلب من العضو رقم دفتره من صفحة «حسابي» لتعرفه في القائمة.", noMembers: "لا يوجد أعضاء لديهم تمارين أو برنامج بعد.", lastDay: "آخر تمرين",
+  memberDiary: "دفتر العضو", coachCode: "رقم دفتر المدرّب", noCoaches: "لم تعيّن أي مدرّب بعد.", addCoach: "عيّن مدرّبًا", removeCoach: "اسحب الدور", sureRemove: "هل تريد سحب دور المدرّب؟ لن يستطيع رؤية دفاتر الأعضاء بعدها.",
+  coachHelp: "يربط المدرّب دفتره ببريده ويختار كلمة مرور، ثم يعطيك رقم دفتره من صفحة «حسابي». المدرّب يرى تمارين الأعضاء ويعدّل برامجهم.",
+  coachAdded: "عُيّن المدرّب.", coachRemoved: "سُحب الدور.", backMembers: "العودة إلى الأعضاء", noProgram: "لا يوجد برنامج لهذا العضو بعد.", last50: "آخر 50 تمرينًا", noWorkoutsYet: "لا توجد تمارين بعد.",
+  eNotStaff: "ليست لديك صلاحية لهذا.", eCode: "لم نجد حسابًا بهذا الرقم. تأكد من الأحرف الثمانية، ومن أن صاحبه ربط بريده واختار كلمة مرور.", eAlready: "هذا الحساب له دور من قبل.", eFull: "لديك مدرّبان، وهو الحد الأقصى. اسحب الدور من أحدهما أولًا.",
+
   // التمارين
   workouts: "التمارين", addWorkout: "سجّل تمرينًا", editWorkout: "عدّل التمرين",
   exercise: "التمرين", pick: "اختر", other: "تمرين آخر…", otherName: "اسم التمرين",
@@ -118,6 +126,13 @@ const en: Text = {
   newPassword: "New password", savePassword: "Save password", changePassword: "Change password",
   email: "Email", password: "Password", passwordHelp: "8 characters or more",
   noAccount: "No account yet?", wait: "One moment…",
+
+  manage: "Manage", yourRole: "Your role:", super_admin: "Super admin", coach: "Coach", coaches: "Coaches", members: "Members", open: "Open",
+  membersHelp: "Ask a member for the diary code on their “My account” page to find them in the list.", noMembers: "No members have exercises or a program yet.", lastDay: "Last exercise",
+  memberDiary: "Member diary", coachCode: "Coach's diary code", noCoaches: "You have no coaches yet.", addCoach: "Add coach", removeCoach: "Remove role", sureRemove: "Remove the coach role? They will no longer see members' diaries.",
+  coachHelp: "The coach links their diary to an email and chooses a password, then gives you the diary code from their “My account” page. A coach sees members' exercises and can change their programs.",
+  coachAdded: "The coach is added.", coachRemoved: "The role is removed.", backMembers: "Back to members", noProgram: "This member has no program yet.", last50: "The last 50 exercises", noWorkoutsYet: "No exercises yet.",
+  eNotStaff: "You do not have permission for this.", eCode: "We could not find an account with this code. Check the eight characters, and that its owner linked an email and chose a password.", eAlready: "This account already has a role.", eFull: "You have two coaches, which is the limit. Remove one first.",
 
   workouts: "Exercises", addWorkout: "Log an exercise", editWorkout: "Edit exercise",
   exercise: "Exercise", pick: "Choose", other: "Another exercise…", otherName: "Exercise name",

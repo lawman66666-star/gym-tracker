@@ -229,6 +229,9 @@ h1 + .two { margin-block-start: 20px; }
 .summary { display: grid; gap: 12px; }
 .summary-text { white-space: pre-line; line-height: 1.85; }
 .account { max-width: 560px; }
+.coach { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; border-block-end: 1px solid var(--grey-2); padding-block-end: 10px; }
+.email { overflow-wrap: anywhere; }
+.coach .text-btn { white-space: nowrap; }
 .privacy { max-width: 720px; margin-inline: auto; display: grid; gap: 18px; }
 .privacy h2 { font-size: 1.1rem; }
 
@@ -264,6 +267,7 @@ h1 + .two { margin-block-start: 20px; }
 @media (max-width: 760px) {
   .topbar { gap: 8px; min-height: 58px; }
   .tools { gap: 0; }
+  .desk { display: none; }
   /* القائمة شريط ثابت أسفل الشاشة كتطبيقات الهاتف */
   .nav { position: fixed; inset-block-end: 0; inset-inline: 0; z-index: 10; background: var(--black); padding-block-end: env(safe-area-inset-bottom); }
   .nav a { flex: 1 1 0; flex-direction: column; justify-content: center; gap: 2px; padding: 8px 2px; font-size: .74rem; min-height: 62px; }

@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { db, requireUser } from "./db";
 import { cleanExercise, exerciseName } from "./exercises";
 import { uploadPhoto } from "./photos";
+import { readProgram, whole } from "./program";
 import { settings } from "./settings";
 import { starter } from "./starter";
 import { aiReady, writeSummary } from "./summary";
@@ -20,7 +21,6 @@ const str = (f: FormData, name: string) => String(f.get(name) ?? "").trim();
 const idOf = (f: FormData) => Number(str(f, "id"));
 const fail = (error: keyof Text): GymState => ({ error, at: Date.now() });
 const done = (ok: keyof Text): GymState => { refresh(); return { ok, at: Date.now() }; };
-const whole = (x: string, max: number) => /^\d+$/.test(x) && +x >= 1 && +x <= max;
 
 /** يضيف تمرينًا، أو يعدّله إذا كان معه رقم صف */
 export async function saveWorkout(_: GymState, f: FormData): Promise<GymState> {
@@ -88,14 +88,9 @@ export const deleteProgramItem = async (f: FormData) => remove("program", f);
 /** يضيف تمرينًا إلى يوم في البرنامج، أو يحدّثه إن كان موجودًا فيه */
 export async function saveProgramItem(_: GymState, f: FormData): Promise<GymState> {
   await requireUser(formLang(f));
-  const exercise = cleanExercise(str(f, "exercise"), str(f, "other"));
-  const weekday = str(f, "weekday"), sets = str(f, "sets"), min = str(f, "reps_min"), max = str(f, "reps_max");
-  if (!/^[0-6]$/.test(weekday)) return fail("eWeekday");
-  if (!exercise) return fail("eExercise");
-  if (!whole(sets, 20)) return fail("eSets");
-  if (!whole(min, 100) || !whole(max, 100) || +min > +max) return fail("eRange");
-  const { error } = await (await db()).from("program")
-    .upsert({ weekday: +weekday, exercise, sets: +sets, reps_min: +min, reps_max: +max }, { onConflict: "user_id,weekday,exercise" });
+  const item = readProgram(f);
+  if ("error" in item) return fail(item.error);
+  const { error } = await (await db()).from("program").upsert(item, { onConflict: "user_id,weekday,exercise" });
   return error ? fail("eServer") : done("programSaved");
 }
 

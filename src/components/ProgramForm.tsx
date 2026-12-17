@@ -6,9 +6,9 @@ import { text, type Lang } from "@/lib/text";
 import { ExercisePicker } from "./ExercisePicker";
 import { Message } from "./Message";
 
-export function ProgramForm({ lang, own }: { lang: Lang; own: string[] }) {
+export function ProgramForm({ lang, own, save = saveProgramItem }: { lang: Lang; own: string[]; save?: typeof saveProgramItem }) {
   const t = text[lang];
-  const [state, action, pending] = useActionState(saveProgramItem, {});
+  const [state, action, pending] = useActionState(save, {});
   return (
     <form className="stack" noValidate onSubmit={(e) => { e.preventDefault(); const f = new FormData(e.currentTarget); startTransition(() => action(f)); }}>
       <input type="hidden" name="lang" value={lang} />

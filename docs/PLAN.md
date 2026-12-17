@@ -92,9 +92,18 @@ DATABASE.md           the tables in simple words
 
 - [ ] **M12. Keep a diary with an email**
   - The app still opens without a sign-in screen. On "My account", a member can link the device's diary to an email: confirmation link, then a password. The account keeps the same id, so every row stays. No table change.
+  - Email confirmation was turned off later by the owner, so linking is immediate and an email is not proof of identity.
   - Supabase's own email sender writes only to the owner's Supabase team, about two messages an hour. Other people need an outside sender (Resend needs a domain).
   - **Try it:** on the live site, link a diary to an email, open the link in the same browser, choose a password, then sign in on a second device and see the same exercises.
   - **Commit:** `Let members keep their diary with an email`
+
+- [ ] **M13. Roles (super admin and two coaches)**
+  - Table: `staff`. One super admin, two coaches at most. Everyone else is a member.
+  - Coach: sees members' exercises, records and program, and changes their program. Never sees emails, photos, notes or gym times, nor the super admin's diary.
+  - Super admin: the same, plus emails, and the only one who adds or removes coaches (by diary code, not by email, because email confirmation is off).
+  - The members' tables stay closed (RLS unchanged). Staff go through database functions that check the role on every call.
+  - **Try it:** sign in as the super admin, add a coach by code, sign in as the coach and change a member's program, remove the coach and see the page close.
+  - **Commit:** `Add roles for a super admin and two coaches`
 
 ## 3. Tables
 All tables have `id` and `created_at`. From M4, all have `user_id`.
@@ -106,6 +115,7 @@ All tables have `id` and `created_at`. From M4, all have `user_id`.
 | `weekly_plan` | Leaving and return time for each gym day |
 | `visits` | Real leaving and return times |
 | `summaries` | Weekly AI summaries, three tries a day at most |
+| `staff` | Who is the super admin or a coach |
 | `program` | The exercises planned for each weekday, with sets and reps |
 
 ## 4. Decisions needed before certain steps
